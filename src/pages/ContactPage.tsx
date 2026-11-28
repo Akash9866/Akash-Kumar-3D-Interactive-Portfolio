@@ -215,7 +215,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             </div>
             <div className="flex items-center gap-2 flex-shrink-0 pl-11 sm:pl-0">
               <a
-                href="/assets/documents/Akash_Kumar_Resume.pdf"
+                href="/assets/documents/Akash_Kumar_Resume.pdf?v=2026-11-28"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 sm:py-1 bg-white border border-zinc-300 text-zinc-800 hover:bg-zinc-100 rounded-full text-xs font-medium transition-colors"
@@ -224,7 +224,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 <span>View PDF</span>
               </a>
               <a
-                href="/assets/documents/Akash_Kumar_Resume.pdf"
+                href="/assets/documents/Akash_Kumar_Resume.pdf?v=2026-11-28"
                 download="Akash_Kumar_Resume.pdf"
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 sm:py-1 bg-black text-white hover:bg-zinc-800 rounded-full text-xs font-medium transition-colors"
               >

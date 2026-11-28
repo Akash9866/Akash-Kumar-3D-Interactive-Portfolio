@@ -409,7 +409,7 @@ export const Navigation: React.FC<NavigationProps> = React.memo(({
             </button>
 
             <a
-              href="/assets/documents/Akash_Kumar_Resume.pdf"
+              href="/assets/documents/Akash_Kumar_Resume.pdf?v=2026-11-28"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
