@@ -226,12 +226,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             performance marketing roles, business strategy projects, and
             research collaborations.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
             <a
               href="https://wa.me/qr/OTPU77XZ3UXWM1"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors bg-zinc-900 text-white hover:bg-zinc-800 min-h-[42px] px-4 py-2 cursor-pointer"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors bg-zinc-900 text-white hover:bg-zinc-800 min-h-[44px] sm:min-h-[42px] px-4 py-2 cursor-pointer"
             >
               Get in touch
             </a>
@@ -239,7 +239,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               href="/assets/documents/Akash_Kumar_Resume.pdf?v=2026-11-28"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-zinc-300 bg-white hover:bg-gray-100 text-zinc-900 min-h-[42px] px-4 py-2 cursor-pointer"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-zinc-300 bg-white hover:bg-gray-100 text-zinc-900 min-h-[44px] sm:min-h-[42px] px-4 py-2 cursor-pointer"
             >
               Resume (PDF)
             </a>

@@ -161,12 +161,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 flex-shrink-0 pl-12 sm:pl-0">
+              <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">
                 <a
                   href={`mailto:${contactData.email}`}
                   onClick={handleCopyEmail}
                   title="Send email (also copies to clipboard)"
-                  className="inline-flex items-center justify-center min-h-[36px] sm:min-h-0 px-4 py-1.5 sm:py-1 bg-black text-white hover:bg-zinc-800 rounded-full text-xs font-medium transition-colors"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 sm:py-1 bg-black text-white hover:bg-zinc-800 rounded-full text-xs font-medium transition-colors"
                 >
                   Email
                 </a>
@@ -213,12 +213,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0 pl-11 sm:pl-0">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">
               <a
                 href="/assets/documents/Akash_Kumar_Resume.pdf?v=2026-11-28"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 sm:py-1 bg-white border border-zinc-300 text-zinc-800 hover:bg-zinc-100 rounded-full text-xs font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1 bg-white border border-zinc-300 text-zinc-800 hover:bg-zinc-100 rounded-full text-xs font-medium transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>View PDF</span>
@@ -226,7 +226,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <a
                 href="/assets/documents/Akash_Kumar_Resume.pdf?v=2026-11-28"
                 download="Akash_Kumar_Resume.pdf"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 sm:py-1 bg-black text-white hover:bg-zinc-800 rounded-full text-xs font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1 bg-black text-white hover:bg-zinc-800 rounded-full text-xs font-medium transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download</span>
@@ -322,12 +322,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     </span>
                   </div>
                   {contactData.email && (
-                    <div className="flex flex-wrap items-center gap-2 pl-6">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pl-0 sm:pl-6">
                       <a
                         href={buildComposedLinks().gmailUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-zinc-900 text-white rounded-md text-xs font-medium hover:bg-zinc-800 transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[40px] sm:min-h-0 bg-zinc-900 text-white rounded-md text-xs font-medium hover:bg-zinc-800 transition-colors"
                       >
                         <span>Open in Gmail</span>
                         <ExternalLink className="w-3 h-3" />
@@ -336,7 +336,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                         href={buildComposedLinks().mailtoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-white border border-zinc-300 text-zinc-800 rounded-md text-xs font-medium hover:bg-zinc-100 transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[40px] sm:min-h-0 bg-white border border-zinc-300 text-zinc-800 rounded-md text-xs font-medium hover:bg-zinc-100 transition-colors"
                       >
                         <Mail className="w-3 h-3" />
                         <span>Open Mail App</span>

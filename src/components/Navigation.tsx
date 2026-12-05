@@ -192,10 +192,10 @@ export const Navigation: React.FC<NavigationProps> = React.memo(({
   return (
     <>
       {/* Mobile Header Bar (< md) */}
-      <div className="mobile-nav-bar md:hidden fixed top-0 left-0 right-0 z-40 h-14 bg-[#f4f4f5]/90 backdrop-blur-md border-b border-zinc-200 px-4 flex items-center justify-between">
+      <div className="mobile-nav-bar md:hidden fixed top-0 left-0 right-0 z-40 h-14 bg-[#f4f4f5]/95 backdrop-blur-md border-b border-zinc-200 px-4 flex items-center justify-between">
         <button
           onClick={() => handleNavClick('/')}
-          className="flex items-center space-x-2.5 text-left cursor-pointer py-1"
+          className="flex items-center space-x-2.5 text-left cursor-pointer py-1 min-h-[44px] min-w-0"
         >
           <ResponsiveAvatar
             size="xs"
@@ -232,7 +232,7 @@ export const Navigation: React.FC<NavigationProps> = React.memo(({
       {/* Left Sidebar (id="sider") */}
       <aside
         id="sider"
-        className={`fixed left-0 top-0 z-40 h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#f4f4f5] border-r border-zinc-200/80 py-6 pb-10 md:py-10 space-y-4 px-3.5 transition-[width,transform] duration-200 ${
+        className={`fixed left-0 top-0 z-40 h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#f4f4f5] border-r border-zinc-200/80 py-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:py-10 space-y-4 px-3.5 transition-[width,transform] duration-200 ${
           collapsed && !mobileOpen ? 'md:w-[68px]' : 'w-[252px] md:w-[236px]'
         } ${
           mobileOpen
@@ -292,7 +292,7 @@ export const Navigation: React.FC<NavigationProps> = React.memo(({
                 onMouseEnter={() => prefetchRoute(item.path)}
                 onTouchStart={() => prefetchRoute(item.path)}
                 title={!showLabels ? item.label : undefined}
-                className={`w-full flex items-center cursor-pointer rounded-md text-[15px] md:text-sm border py-2.5 md:py-2 px-3 gap-2.5 transition-colors ${
+                className={`w-full flex items-center cursor-pointer rounded-md text-[15px] md:text-sm border min-h-[44px] md:min-h-0 py-2.5 md:py-2 px-3 gap-2.5 transition-colors ${
                   !showLabels ? 'justify-center px-0' : 'justify-start'
                 } ${
                   active

@@ -58,7 +58,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({
                     href={certUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-medium text-zinc-900 hover:underline self-start py-0.5"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-900 hover:underline self-start py-1.5 sm:py-0.5 min-h-[38px] sm:min-h-0"
                   >
                     <span>View Certificate</span>
                     <ExternalLink className="w-3 h-3" />

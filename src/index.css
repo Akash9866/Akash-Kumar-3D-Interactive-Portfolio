@@ -30,6 +30,12 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(24, 24, 27, 0.08);
+}
+
 body {
   font-family: var(--font-sans);
   background: linear-gradient(to right, #ffffff, #e5e7eb);

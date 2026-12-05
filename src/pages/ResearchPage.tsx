@@ -94,7 +94,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
           <p className="text-zinc-700">{selectedPaper.summary}</p>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 pt-2">
           {(() => {
             const paperUrl = getDocumentUrl(
               'research',
@@ -107,7 +107,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
                 href={paperUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] text-sm sm:text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-md transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 min-h-[44px] sm:min-h-[42px] text-sm sm:text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-md transition-colors"
               >
                 <span>View Paper / Document</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
 
           <button
             onClick={() => onNavigate('/contact')}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] text-sm sm:text-xs font-medium text-zinc-900 bg-white border border-zinc-300 hover:bg-zinc-100 rounded-md transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 min-h-[44px] sm:min-h-[42px] text-sm sm:text-xs font-medium text-zinc-900 bg-white border border-zinc-300 hover:bg-zinc-100 rounded-md transition-colors cursor-pointer"
           >
             <span>Inquire About This Research</span>
           </button>

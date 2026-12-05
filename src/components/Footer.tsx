@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onNavigate }) => {
           <div className="flex items-center gap-2.5 sm:gap-3 sm:justify-self-start">
             <button
               onClick={() => onNavigate('/contact')}
-              className="text-gray-700 hover:text-black hover:underline transition-colors duration-300 ease-in-out cursor-pointer py-0.5"
+              className="text-gray-700 hover:text-black hover:underline transition-colors duration-300 ease-in-out cursor-pointer py-2 sm:py-0.5 inline-flex items-center"
             >
               Reach out →
             </button>

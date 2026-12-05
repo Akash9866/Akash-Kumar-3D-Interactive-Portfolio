@@ -59,7 +59,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
       </button>
 
       <div className="mx-auto space-y-4">
-        <h1 className="text-zinc-900 text-[24px] leading-[1.2] sm:text-3xl font-bold tracking-tight">
+        <h1 className="text-zinc-900 text-[22px] leading-[1.22] sm:text-3xl font-bold tracking-tight">
           {project.title}
         </h1>
 
@@ -96,7 +96,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             <button
               type="button"
               onClick={() => setFullStudyOpen(true)}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
@@ -169,7 +169,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   href={project.prototypeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors shadow-xs"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Launch External Window</span>
@@ -209,12 +209,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </div>
 
         {/* Bottom Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 pt-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-3">
           {project.hasFullStudy && (
             <button
               type="button"
               onClick={() => setFullStudyOpen(true)}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
@@ -226,7 +226,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               href={project.prototypeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-blue-600 shadow-xs min-h-[42px] px-4 py-2 text-white bg-blue-600 hover:bg-blue-700"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-blue-600 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-600 hover:bg-blue-700"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Launch Live Prototype App</span>
@@ -245,7 +245,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 href={reportUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-gray-600 shadow-xs min-h-[42px] px-4 py-2 text-white bg-zinc-900 hover:bg-zinc-800"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-gray-600 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-zinc-900 hover:bg-zinc-800"
               >
                 <Download className="w-4 h-4" />
                 <span>View / Download Report (PDF)</span>
@@ -255,7 +255,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
           <button
             onClick={() => onNavigate('/contact')}
-            className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-gray-600 shadow-xs min-h-[42px] px-4 py-2 text-zinc-900 bg-white hover:bg-gray-100 cursor-pointer"
+            className="inline-flex items-center justify-center w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-medium transition-colors border border-gray-600 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-zinc-900 bg-white hover:bg-gray-100 cursor-pointer"
           >
             Discuss this Project
           </button>

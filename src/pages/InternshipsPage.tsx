@@ -96,7 +96,7 @@ export const InternshipsPage: React.FC<InternshipsPageProps> = ({ onNavigate }) 
                     href={certUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 bg-zinc-900 text-white hover:bg-zinc-800 rounded-md text-xs font-medium transition-colors shrink-0 self-start sm:self-auto min-h-[38px] sm:min-h-0"
+                    className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 bg-zinc-900 text-white hover:bg-zinc-800 rounded-md text-xs font-medium transition-colors shrink-0 min-h-[42px] sm:min-h-0"
                   >
                     <span>View Certificate</span>
                     <ExternalLink className="w-3 h-3" />

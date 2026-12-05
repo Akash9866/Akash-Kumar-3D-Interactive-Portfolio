@@ -117,14 +117,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             {project.companyOrContext || project.category}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto sm:justify-end">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto sm:justify-end">
             {project.hasFullStudy && onOpenFullStudy && (
               <button
                 onClick={() => {
                   onOpenFullStudy(project);
                   onClose();
                 }}
-                className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[38px] sm:min-h-0 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
@@ -137,7 +137,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   onOpenFullPage(project);
                   onClose();
                 }}
-                className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[38px] sm:min-h-0 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-800 rounded-md transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-800 rounded-md transition-colors cursor-pointer"
               >
                 <span>Open Case Study Page</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 href={project.prototypeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 min-h-[38px] sm:min-h-0 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Launch Prototype</span>
@@ -161,7 +161,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 href={project.documentPath}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 min-h-[38px] sm:min-h-0 text-xs font-medium text-zinc-900 border border-zinc-300 hover:bg-zinc-100 rounded-md transition-colors"
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-medium text-zinc-900 border border-zinc-300 hover:bg-zinc-100 rounded-md transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PDF</span>
@@ -170,7 +170,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
             <button
               onClick={onClose}
-              className="px-3.5 py-2.5 sm:py-2 min-h-[38px] sm:min-h-0 text-xs font-medium text-zinc-700 hover:bg-zinc-100 rounded-md transition-colors cursor-pointer"
+              className="px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-medium text-zinc-700 hover:bg-zinc-100 border border-zinc-200 sm:border-transparent rounded-md transition-colors cursor-pointer"
             >
               Close
             </button>
