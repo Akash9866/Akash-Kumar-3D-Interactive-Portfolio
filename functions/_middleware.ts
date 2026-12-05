@@ -160,8 +160,9 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   const url = new URL(context.request.url);
   const path = normalizePath(url.pathname);
 
-  // Skip non-HTML asset/file requests
+  // Skip non-HTML asset/file requests and root `/` (already served statically with exact metadata)
   if (
+    path === '/' ||
     path.startsWith('/assets/') ||
     /\.[a-zA-Z0-9]{2,6}$/.test(path)
   ) {

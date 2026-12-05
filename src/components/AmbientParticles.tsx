@@ -4,9 +4,10 @@ export const AmbientParticles: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    // Check if user prefers reduced motion (saves CPU/battery)
+    // Check if user prefers reduced motion or Save-Data mode (saves CPU/battery/initial render)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const navConnection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (prefersReducedMotion || navConnection?.saveData) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -15,6 +16,8 @@ export const AmbientParticles: React.FC = () => {
 
     let animId = 0;
     let isRunning = true;
+    let disposed = false;
+    let idleTimerId: number | undefined;
     let isMobile = window.innerWidth < 768;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -116,11 +119,29 @@ export const AmbientParticles: React.FC = () => {
       }
     };
 
-    animId = requestAnimationFrame(draw);
+    // Defer ambient canvas startup until browser is idle so FCP & initial hydration run unblocked
+    const startLoop = () => {
+      if (disposed || document.hidden) return;
+      animId = requestAnimationFrame(draw);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleTimerId = window.requestIdleCallback(startLoop, { timeout: 600 });
+    } else {
+      idleTimerId = window.setTimeout(startLoop, 250);
+    }
 
     return () => {
+      disposed = true;
       isRunning = false;
       cancelAnimationFrame(animId);
+      if (idleTimerId !== undefined) {
+        if (typeof window.cancelIdleCallback === 'function') {
+          window.cancelIdleCallback(idleTimerId);
+        } else {
+          clearTimeout(idleTimerId);
+        }
+      }
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('visibilitychange', handleVisibilityChange);

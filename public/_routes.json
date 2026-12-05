@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/",
+    "/assets/*",
+    "/Akash_Kumar_Resume.pdf",
+    "/robots.txt",
+    "/sitemap.xml"
+  ]
+}
