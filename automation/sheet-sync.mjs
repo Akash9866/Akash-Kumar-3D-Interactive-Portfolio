@@ -177,6 +177,9 @@ for (const job of jobs.filter((j) => j.type !== 'process')) {
           message: pid === job.id ? shortMsg(res.summary) : `Published together with ${job.id}.`,
         });
       }
+    } else if (/is awaiting approval/.test(res.error || '')) {
+      // The runner has no pending update with this ID (e.g. it was already published or rejected).
+      await setRow(job.id, { status: 'Failed', clearDecision: true, message: `Nothing to publish for ${job.id}: ${shortMsg(res.error)}` });
     } else {
       await setRow(job.id, { message: `Publishing failed, will retry on the next run: ${shortMsg(res.error)}` });
     }
