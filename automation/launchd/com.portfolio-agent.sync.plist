@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs one sheet sync every 30 minutes (and once at login).
+  Install:   cp automation/launchd/com.portfolio-agent.sync.plist ~/Library/LaunchAgents/
+             launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.portfolio-agent.sync.plist
+  Remove:    launchctl bootout gui/$(id -u)/com.portfolio-agent.sync
+             rm ~/Library/LaunchAgents/com.portfolio-agent.sync.plist
+  REPO_PATH and HOME_PATH are filled in by install-schedule.sh.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.portfolio-agent.sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>REPO_PATH/automation/sync.sh</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>1800</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>HOME_PATH/.portfolio-agent/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>HOME_PATH/.portfolio-agent/logs/launchd.err.log</string>
+</dict>
+</plist>
