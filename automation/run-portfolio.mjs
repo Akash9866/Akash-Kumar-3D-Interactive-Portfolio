@@ -52,6 +52,20 @@ const PREVIEW_SITE = `https://${PREVIEW_BRANCH}.${CF_PROJECT}.pages.dev`;
 const ALLOWED_FILES = ['src/data', 'public/sitemap.xml', 'functions/_middleware.ts'];
 const VERIFY = '.claude/skills/portfolio-manager/scripts/verify.sh';
 
+// Page where a change can be seen. Entries with their own page use it; others (and
+// removals, whose page no longer exists) use their section's listing page.
+const SECTION_PATH = {
+  project: '/projects',
+  research: '/research',
+  internship: '/internships',
+  certification: '/certifications',
+  achievement: '/leadership',
+  leadership: '/leadership',
+  education: '/education',
+};
+const pagePath = (rep) =>
+  (rep?.action !== 'REMOVE' && rep?.url_path) || SECTION_PATH[String(rep?.type || '').toLowerCase()] || '';
+
 // ---- args ------------------------------------------------------------------
 const argv = process.argv.slice(2);
 const arg = (name) => {
@@ -253,7 +267,8 @@ if (APPROVE) {
   result.published_request_ids = included.map(([k]) => k);
   if (result.live_check.startsWith('FAIL')) fail(`Deployed but live check failed: ${result.live_check}`);
   result.status = 'success';
-  result.summary = `Published to ${SITE}: ${p.summary}` + (included.length > 1 ? ` (+${included.length - 1} other pending update(s))` : '');
+  result.live_url = SITE + pagePath(p.report);
+  result.summary = `Published to ${result.live_url} : ${p.summary}` + (included.length > 1 ? ` (+${included.length - 1} other pending update(s))` : '');
   finish(0);
 }
 
@@ -436,7 +451,7 @@ if (!d.ok) {
   undoCommit();
   fail('Preview deploy failed, nothing live: ' + d.error);
 }
-result.preview_url = PREVIEW_SITE + (report.url_path || '');
+result.preview_url = PREVIEW_SITE + pagePath(report);
 result.deployment_url = d.url;
 result.live_check = await liveCheck(PREVIEW_SITE, report);
 log(`Preview check: ${result.live_check}`);

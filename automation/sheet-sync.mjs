@@ -7,6 +7,7 @@
  *   4. write Status / Preview link / Agent message back to each row
  *
  * Usage:
+ *   node automation/sheet-sync.mjs --key-from-clipboard   save a new connection key copied from the sheet
  *   node automation/sheet-sync.mjs              one pass (what the schedule runs)
  *   node automation/sheet-sync.mjs --ping       test the connection only
  *   node automation/sheet-sync.mjs --dry-run    process rows with runner --dry-run; write nothing to the sheet
@@ -47,6 +48,28 @@ if (argv[0] === '--setup') {
   writeFileSync(CONFIG, JSON.stringify({ webAppUrl: url, key }, null, 2));
   chmodSync(CONFIG, 0o600);
   console.log(`Saved connection to ${CONFIG} (readable only by you).`);
+  process.exit(0);
+}
+
+// Rotate the key without pasting it anywhere: copy it from the sheet's
+// "Show connection key" dialog, then run --key-from-clipboard.
+if (argv[0] === '--key-from-clipboard') {
+  if (!existsSync(CONFIG)) {
+    console.error('Run --setup <web-app-url> <key> once first.');
+    process.exit(1);
+  }
+  const clip = spawnSync('pbpaste', [], { encoding: 'utf8' }).stdout || '';
+  const keys = clip.match(/[0-9a-f]{64}/g);
+  if (!keys) {
+    console.error('No connection key found on the clipboard. Copy it from Portfolio agent → Show connection key first.');
+    process.exit(1);
+  }
+  const cfg = JSON.parse(readFileSync(CONFIG, 'utf8'));
+  cfg.key = keys.at(-1);
+  writeFileSync(CONFIG, JSON.stringify(cfg, null, 2));
+  chmodSync(CONFIG, 0o600);
+  spawnSync('pbcopy', [], { input: '' }); // clear the clipboard
+  console.log('New key saved (clipboard cleared). Test with: ./automation/sync.sh --ping');
   process.exit(0);
 }
 

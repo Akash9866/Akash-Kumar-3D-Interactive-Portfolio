@@ -1,5 +1,5 @@
 #!/bin/bash
-# sync.sh — one pass over the Google Sheet (what the 30-minute schedule runs).
+# sync.sh — one pass over the Google Sheet (what the 2-hour schedule runs).
 # Sets a full PATH because launchd starts jobs with a minimal one.
 #   ./automation/sync.sh            normal pass
 #   ./automation/sync.sh --ping     test the sheet connection

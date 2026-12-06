@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Runs one sheet sync every 30 minutes (and once at login).
+  Runs one sheet sync every 2 hours (and once at login).
   Install:   cp automation/launchd/com.portfolio-agent.sync.plist ~/Library/LaunchAgents/
              launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.portfolio-agent.sync.plist
   Remove:    launchctl bootout gui/$(id -u)/com.portfolio-agent.sync
@@ -18,7 +18,7 @@
     <string>REPO_PATH/automation/sync.sh</string>
   </array>
   <key>StartInterval</key>
-  <integer>1800</integer>
+  <integer>7200</integer>
   <key>RunAtLoad</key>
   <true/>
   <key>StandardOutPath</key>

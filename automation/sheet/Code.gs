@@ -1,18 +1,18 @@
 /**
- * Portfolio agent — Google Apps Script bridge for the "profile updates" sheet.
+ * Portfolio agent - Google Apps Script bridge (plain ASCII on purpose: safe to copy/paste) for the "profile updates" sheet.
  *
- * Paste this whole file into the sheet: Extensions → Apps Script → Code.gs.
+ * Paste this whole file into the sheet: Extensions -> Apps Script -> Code.gs.
  * It does three things:
  *   1. A private web endpoint the Mac runner calls to read new rows / decisions
  *      and to write back Status, Preview link and Agent message.
  *      Every call must carry the connection key (stored in Script Properties,
  *      never in the sheet or in code).
- *   2. Gives each row an ID (R-001, R-002 …) when it is first picked up.
+ *   2. Gives each row an ID (R-001, R-002 ...) when it is first picked up.
  *   3. When you edit a row that came back Needs info / Failed / Already exists /
  *      Rejected, it clears the agent columns so the row is picked up again.
  *
  * Columns are found by their header names on the "Updates" tab, so you can
- * resize or recolour them freely — just don't rename the headers.
+ * resize or recolour them freely - just don't rename the headers.
  */
 
 const SHEET_NAME = 'Updates';
@@ -175,7 +175,7 @@ function update_(b) {
   const row = idx + 2;
   if (b.status !== undefined) sh.getRange(row, c.status).setValue(b.status);
   if (b.preview !== undefined) sh.getRange(row, c.preview).setValue(b.preview);
-  if (b.message !== undefined) sh.getRange(row, c.message).setValue(b.message + '  · ' + stamp_());
+  if (b.message !== undefined) sh.getRange(row, c.message).setValue(b.message + ' | ' + stamp_());
   if (b.clearDecision) sh.getRange(row, c.decision).clearContent();
   return { ok: true, row: row };
 }

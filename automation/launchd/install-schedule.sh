@@ -1,5 +1,5 @@
 #!/bin/bash
-# install-schedule.sh — turn the 30-minute sheet sync on (or off with --remove).
+# install-schedule.sh — turn the 2-hour sheet sync on (or off with --remove).
 set -euo pipefail
 LABEL="com.portfolio-agent.sync"
 DEST="$HOME/Library/LaunchAgents/$LABEL.plist"
@@ -17,5 +17,5 @@ sed -e "s#REPO_PATH#$REPO#g" -e "s#HOME_PATH#$HOME#g" "$REPO/automation/launchd/
 plutil -lint "$DEST" >/dev/null
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$DEST"
-echo "Schedule installed: sheet sync every 30 minutes (and at login)."
+echo "Schedule installed: sheet sync every 2 hours (and at login)."
 echo "Logs: ~/.portfolio-agent/logs/sheet-sync.log"
