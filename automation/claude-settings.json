@@ -1,0 +1,36 @@
+{
+  "$comment": "Permissions for unattended portfolio-manager runs (loaded by run-portfolio.mjs via --settings, with --permission-mode dontAsk: anything not allowed here is refused, never prompted).",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Edit(src/data/**)",
+      "Edit(public/sitemap.xml)",
+      "Edit(functions/_middleware.ts)",
+      "Bash(bash .claude/skills/portfolio-manager/scripts/verify.sh:*)",
+      "Bash(git checkout -- src/data public/sitemap.xml functions/_middleware.ts)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/.env)",
+      "Edit(.claude/**)",
+      "Edit(automation/**)",
+      "Bash(npm run deploy:*)",
+      "Bash(npx wrangler:*)",
+      "Bash(wrangler:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(rm:*)",
+      "Bash(curl:*)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
