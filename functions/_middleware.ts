@@ -70,6 +70,11 @@ const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'Animal-medicines accessibility venture, Quantum University Genesis Startup Programme INR 50,000 grant winner, and IIM Kashipur finalist.',
   },
+  '/projects/portfolio-agent-claude-website-maintenance': {
+    title: 'Portfolio Agent — Claude-Powered Website Maintenance — Akash Kumar',
+    description:
+      'An AI agent built with Claude Code and a custom Agent Skill that turns rough notes into guarded, verified updates to this portfolio website.',
+  },
   '/education': {
     title: 'Education & Academic Credentials — Akash Kumar',
     description:
