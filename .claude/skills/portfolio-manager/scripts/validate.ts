@@ -168,12 +168,14 @@ for (const p of projects) {
   ];
   if (p.hasFullStudy && !FULL_STUDY_SLUGS.includes(p.slug))
     errors.push(`projectsData: "${p.id}" sets hasFullStudy: true but has no full-study modal (it would open the Nestlé study)`);
+  if (p.hasFullDocument && !p.documentPath)
+    errors.push(`projectsData: "${p.id}" sets hasFullDocument: true without a documentPath (card would say "PDF attached" with no PDF)`);
   if (p.keyOutcomes && (p.keyOutcomes.length < 1 || p.keyOutcomes.length > 4))
     warnings.push(`projectsData: "${p.id}" should have 1–4 keyOutcomes (cards are laid out for 4)`);
 }
 
 // ---- 3. URLs ---------------------------------------------------------------
-const URL_FIELDS = ['prototypeUrl', 'prototypeEmbedUrl', 'doiOrLink', 'certificateUrl', 'coverImage'];
+const URL_FIELDS = ['prototypeUrl', 'prototypeEmbedUrl', 'doiOrLink', 'certificateUrl', 'coverImage', 'documentPath', 'certificatePath'];
 for (const name of Object.keys(ID_PREFIX)) {
   for (const it of cur[name] ?? []) {
     for (const f of URL_FIELDS) {

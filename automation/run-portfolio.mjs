@@ -426,13 +426,24 @@ if (NO_DEPLOY) {
 }
 
 // ---- preview deploy + check; production waits for approval ------------------------------
+// If the preview cannot be published or checked, undo the commit so a retry starts clean.
+const undoCommit = () => {
+  const r = git('revert', '--no-edit', result.commit);
+  log(r.status === 0 ? `Reverted ${result.commit.slice(0, 7)} (preview step failed)` : `Could not revert ${result.commit.slice(0, 7)}: ${r.stderr.trim()}`);
+};
 const d = deploy('preview');
-if (!d.ok) fail('Preview deploy failed (change committed, nothing live): ' + d.error);
+if (!d.ok) {
+  undoCommit();
+  fail('Preview deploy failed, nothing live: ' + d.error);
+}
 result.preview_url = PREVIEW_SITE + (report.url_path || '');
 result.deployment_url = d.url;
 result.live_check = await liveCheck(PREVIEW_SITE, report);
 log(`Preview check: ${result.live_check}`);
-if (result.live_check.startsWith('FAIL')) fail(`Preview check failed: ${result.live_check}`);
+if (result.live_check.startsWith('FAIL')) {
+  undoCommit();
+  fail(`Preview check failed, nothing live: ${result.live_check}`);
+}
 
 state.pending[reqId] = { commit: result.commit, summary: report.summary, report, preview_url: result.preview_url, created_at: new Date().toISOString() };
 saveState(state);

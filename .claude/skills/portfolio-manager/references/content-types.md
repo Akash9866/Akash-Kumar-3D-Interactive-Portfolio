@@ -18,6 +18,28 @@ order of the last existing entry in the same array.
 A workshop where a prize was won can be both: add the certification **and** the
 achievement only if the notes ask for both; otherwise pick the one the notes emphasise.
 
+## Links and documents (the `Links:` line)
+
+Put each link where the site already shows it — never invent a link, and never put a
+link in body text:
+
+| Link | Type | Field | What the site shows |
+|---|---|---|---|
+| Google Drive / PDF of a report, case study, deck | project | `documentPath` **and** `hasFullDocument: true` | "View / Download Report (PDF)" button + "PDF attached" badge |
+| Live app / website / demo | project | `prototypeUrl` + `prototypeType: 'web_app'` + `prototypeTitle` | "Launch Live Prototype" button |
+| Figma prototype | project | `prototypeUrl` + `prototypeType: 'figma'` (only if `prototypeUrl` is empty) | prototype button |
+| Certificate (Drive/PDF/issuer verification link) | certification | `certificateUrl` | "View Certificate" link |
+| Certificate / letter / report | internship | `documentPath` | document button |
+| Paper PDF | research | `documentPath` | paper link |
+| DOI / publisher page | research | `doiOrLink` | paper link |
+| Certificate | education | `certificatePath` | — |
+
+- Keep the link exactly as given (do not shorten or rewrite Drive URLs).
+- GitHub links have no field; mention them in the report's `warnings` instead.
+- If a slot is already filled on UPDATE and the notes don't say to replace it, keep the
+  old value and add a warning.
+- Achievements and leadership roles have no link field: add a warning, don't drop facts.
+
 ## id and slug
 
 - id = prefix + short kebab-case name: `proj-`, `res-`, `int-`, `cert-`, `ach-`,
@@ -47,8 +69,8 @@ Missing any → `needs_info`.
 | `date` | Only if the notes give one (e.g. `Nov 2026`); else `''` |
 | `coverImage` | `null` unless an https image URL is given |
 | `visualTheme` | Pick by domain: finance → `blue`, sustainability/social → `emerald`, product/tech → `indigo`, operations → `amber`, venture/health → `rose`, other → `slate`. Avoid repeating the theme of the last project if another fits |
-| `documentPath` | `null` |
-| `hasFullDocument` | `false` |
+| `documentPath` | The report/PDF link from `Links:` if given (see table above); else `null` |
+| `hasFullDocument` | `true` only when `documentPath` is set; else `false` |
 | `hasFullStudy` | **omit** (never `true` for new projects) |
 | `keyOutcomes` | Exactly 4 `{ label, value }` pairs when the notes support them (metrics, sample sizes, outputs, tools). Labels 1–2 words, values ≤ 4 words. If fewer than 2 real facts exist, omit the field entirely |
 | `featured` | `false` unless the notes say to feature it |
@@ -69,7 +91,7 @@ Also add the ROUTE_META and sitemap entries (see `site-map.md`).
 `venueOrContext` = journal/conference/publisher. `publicationStatus` = e.g.
 `Published Paper`, `Conference Proceedings`, `Under Review`, `Experimental Research Paper`.
 `date` = from notes or `''`. `topics` = 3–5. `bibliographicNote: ''`.
-`doiOrLink` = https URL or `null`. `documentPath: null`. Status fields as for projects.
+`doiOrLink` = DOI/publisher URL or `null`. `documentPath` = paper PDF link or `null`. Status fields as for projects.
 Add ROUTE_META + sitemap (`priority 0.7`).
 
 ## internship → `InternshipItem`
@@ -82,7 +104,7 @@ notes or `'India'` only if the notes say India/an Indian city; else `''`.
 past-tense bullets starting with a verb, each ending with a full stop.
 `reportedOutcomes` = only outcomes stated in the notes (can be `[]`); prefix
 approximations with "approximate"/"~" exactly as the notes hedge them.
-`toConfirmNote: ''`. `toolsUsed` 3–6. `skillsExposure` 4–8. `documentPath: null`.
+`toConfirmNote: ''`. `toolsUsed` 3–6. `skillsExposure` 4–8. `documentPath` = certificate/letter link if given, else `null`.
 
 ## certification → `CertificationItem`
 
@@ -90,7 +112,9 @@ approximations with "approximate"/"~" exactly as the notes hedge them.
 
 `{ id, title, issuer, statusNote, certificateUrl? }`. `statusNote` = one line,
 ≤ 18 words, listing what it covered (as in existing entries) or the result
-(e.g. `Awarded Second Prize…`). `certificateUrl` only if an https link is given.
+(e.g. `Awarded Second Prize…`). If the notes give no coverage detail, write a
+plain completion line such as `Completed the <title> certification.` — never invent topics.
+`certificateUrl` only if an https link is given.
 
 ## achievement → `AchievementItem`
 
