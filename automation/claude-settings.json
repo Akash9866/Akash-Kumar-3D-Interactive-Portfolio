@@ -7,6 +7,8 @@
       "Grep",
       "Skill",
       "Edit(src/data/**)",
+      "Bash(bash /Users/akashkumar/antigravity/Akash-Kumar-—-3D-Interactive-Portfolio/.claude/skills/portfolio-manager/scripts/verify.sh:*)",
+      "Bash(bash \"/Users/akashkumar/antigravity/Akash-Kumar-—-3D-Interactive-Portfolio/.claude/skills/portfolio-manager/scripts/verify.sh\":*)",
       "Edit(public/sitemap.xml)",
       "Edit(functions/_middleware.ts)",
       "Bash(bash .claude/skills/portfolio-manager/scripts/verify.sh:*)",

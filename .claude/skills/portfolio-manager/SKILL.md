@@ -74,10 +74,11 @@ outside the repo (e.g. `$TMPDIR/pm-notes.txt`) and use that path below.
      `functions/_middleware.ts` and `<url>` block in `public/sitemap.xml`
      (formats in `site-map.md`). On UPDATE, refresh the ROUTE_META title/description
      if the title or tagline changed.
-7. **Verify:**
+7. **Verify** — run exactly this command from the repo root (relative path; other spellings are refused by the permission rules):
    ```bash
    bash .claude/skills/portfolio-manager/scripts/verify.sh --notes "<notes file>"
    ```
+   If a command is refused, do not probe for other ways to run it: report what you could not run in `warnings`.
    If it fails because of your change, fix it and re-run (max 3 attempts). If it
    still fails, restore the allowed files with
    `git checkout -- src/data public/sitemap.xml functions/_middleware.ts`
