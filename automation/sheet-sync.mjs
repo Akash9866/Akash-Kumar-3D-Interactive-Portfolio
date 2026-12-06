@@ -76,10 +76,14 @@ async function call(action, extra = {}) {
 
 async function setRow(id, fields) {
   if (DRY) return log(`[dry-run] would set ${id}:`, JSON.stringify(fields));
-  try {
-    await call('update', { id, ...fields });
-  } catch (e) {
-    log(`Could not update row ${id}: ${e.message}`);
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      await call('update', { id, ...fields });
+      return;
+    } catch (e) {
+      log(`Could not update row ${id} (attempt ${attempt}/4): ${e.message}${e.cause ? ' — ' + e.cause.code : ''}`);
+      await new Promise((r) => setTimeout(r, attempt * 5000));
+    }
   }
 }
 
