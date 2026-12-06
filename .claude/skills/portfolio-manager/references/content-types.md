@@ -1,0 +1,118 @@
+# Content types — what goes where, and how to fill every field
+
+Always open `src/types/index.ts` for the exact interface, and copy the field
+order of the last existing entry in the same array.
+
+## Which type is it?
+
+| The notes describe… | Type | Array |
+|---|---|---|
+| Something I built, analysed, researched for a course/client/myself, or a venture/startup | project | `projectsData` |
+| A paper, publication, conference proceedings, thesis, research study | research | `researchData` |
+| An internship, job, freelance or part-time role at an organisation | internship | `internshipsData` |
+| A course, certificate, programme completion, training, workshop attended | certification | `certificationsData` |
+| A prize, rank, selection, grant, finalist place, scholarship, competition result | achievement | `achievementsData` |
+| A degree / school qualification | education | `educationData` |
+| A club, society, volunteering or captain/lead role | leadership | `leadershipData` |
+
+A workshop where a prize was won can be both: add the certification **and** the
+achievement only if the notes ask for both; otherwise pick the one the notes emphasise.
+
+## id and slug
+
+- id = prefix + short kebab-case name: `proj-`, `res-`, `int-`, `cert-`, `ach-`,
+  `edu-`, `lead-`. E.g. `proj-ola-ev-campaign-analysis`, `cert-meta-blueprint`.
+- slug (projects/research only) = full kebab-case title without filler words, ≤ 6
+  words, e.g. `ola-electric-creative-performance-analysis`.
+- Never change an existing id or slug on UPDATE.
+
+---
+
+## project → `ProjectItem`
+
+**Required from notes:** title, what it was (context/objective), what I/we did.
+Missing any → `needs_info`.
+
+| Field | How to fill |
+|---|---|
+| `id`, `slug` | As above |
+| `title` | Title from notes, title-cased; add ` — <short descriptor>` only if the name alone is unclear (pattern: `Artha — Financial Behaviour and Savings App`) |
+| `tagline` | One sentence, 15–28 words: what it is + the defining fact. No full stop–less fragments |
+| `category` | 2–4 areas joined by ` \| `; include one Projects-page filter phrase if it honestly fits |
+| `projectType` | e.g. `Group project`, `Individual project`, `Academic innovation project`, `Entrepreneurial Venture & Startup Initiative`, `Client project`. Only "Group" if notes say team/group/we |
+| `companyOrContext` | Organisation or context, e.g. `Ola Electric (WeSchool Academic Project)` |
+| `keyTool` | The single most important tool/method named in the notes |
+| `tags` | 4–5 short tags: categories + key tool + type |
+| `summary` | 60–100 words, structure in `writing-style.md` |
+| `date` | Only if the notes give one (e.g. `Nov 2026`); else `''` |
+| `coverImage` | `null` unless an https image URL is given |
+| `visualTheme` | Pick by domain: finance → `blue`, sustainability/social → `emerald`, product/tech → `indigo`, operations → `amber`, venture/health → `rose`, other → `slate`. Avoid repeating the theme of the last project if another fits |
+| `documentPath` | `null` |
+| `hasFullDocument` | `false` |
+| `hasFullStudy` | **omit** (never `true` for new projects) |
+| `keyOutcomes` | Exactly 4 `{ label, value }` pairs when the notes support them (metrics, sample sizes, outputs, tools). Labels 1–2 words, values ≤ 4 words. If fewer than 2 real facts exist, omit the field entirely |
+| `featured` | `false` unless the notes say to feature it |
+| `areasToDocument` | 3–6 short bullet strings summarising the sections of the work (objective, method, analysis, recommendations…), all from the notes |
+| `supportingAssetsNote`, `toConfirmNote` | `''` |
+| `prototypeUrl` / `prototypeType` / `prototypeTitle` | Only if a live demo/app/Figma URL is given: `prototypeType: 'web_app'` (or `'figma'`), title `<Name> Prototype` |
+| `metricsChart` | Omit (only for hand-curated data series) |
+| `verificationStatus` | `'verified'` |
+| `displayStatus` | `'active'` |
+
+Also add the ROUTE_META and sitemap entries (see `site-map.md`).
+
+## research → `ResearchItem`
+
+**Required:** title, topic/what was studied, where it was published/presented or its status.
+
+`researchArea` = 2–3 areas joined by ` | `. `summary` 35–70 words, first person.
+`venueOrContext` = journal/conference/publisher. `publicationStatus` = e.g.
+`Published Paper`, `Conference Proceedings`, `Under Review`, `Experimental Research Paper`.
+`date` = from notes or `''`. `topics` = 3–5. `bibliographicNote: ''`.
+`doiOrLink` = https URL or `null`. `documentPath: null`. Status fields as for projects.
+Add ROUTE_META + sitemap (`priority 0.7`).
+
+## internship → `InternshipItem`
+
+**Required:** organisation, role, what I did (at least 2 activities).
+
+`department` = functional area. `duration` = from notes or `''`. `location` = from
+notes or `'India'` only if the notes say India/an Indian city; else `''`.
+`summary` 30–50 words, first person ("I worked with…"). `responsibilities` 4–8
+past-tense bullets starting with a verb, each ending with a full stop.
+`reportedOutcomes` = only outcomes stated in the notes (can be `[]`); prefix
+approximations with "approximate"/"~" exactly as the notes hedge them.
+`toConfirmNote: ''`. `toolsUsed` 3–6. `skillsExposure` 4–8. `documentPath: null`.
+
+## certification → `CertificationItem`
+
+**Required:** certificate name, issuer.
+
+`{ id, title, issuer, statusNote, certificateUrl? }`. `statusNote` = one line,
+≤ 18 words, listing what it covered (as in existing entries) or the result
+(e.g. `Awarded Second Prize…`). `certificateUrl` only if an https link is given.
+
+## achievement → `AchievementItem`
+
+**Required:** what was achieved, the event/organisation.
+
+`title` pattern: `<Event or Organisation> — <Result>` (e.g.
+`IIM Kashipur Startup Competition — Finalist`). `detail` = one sentence with the
+facts from the notes. `verificationNote: ''`.
+
+## education → `EducationItem`
+
+**Required:** institution, degree, duration. Highlights 1–3 sentences from notes.
+Append at the end (the list is newest-first today, so ask in `needs_info` if a
+new degree should go first — that is a reorder and needs a human).
+
+## leadership → `LeadershipItem`
+
+**Required:** organisation, role, at least one contribution.
+`summary` one first-person sentence. `contributions` 2–5 first-person sentences.
+
+## profile / contact (UPDATE only)
+
+Only change the specific field the notes name (e.g. `nowSummary`, a social link,
+`targetRoles`). Never rewrite `bio` or `heroStatement` unless the notes give the
+new text explicitly.
