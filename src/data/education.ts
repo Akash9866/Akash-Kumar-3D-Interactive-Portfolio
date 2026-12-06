@@ -161,6 +161,13 @@ export const certificationsData: CertificationItem[] = [
     statusNote:
       'Hands-on practical training in apiculture and sustainable agricultural enterprise.',
   },
+  {
+    id: 'cert-bloomberg-finance-fundamentals',
+    title: 'Bloomberg Finance Fundamentals',
+    issuer: 'Bloomberg',
+    statusNote:
+      'Completed the Bloomberg Finance Fundamentals certification.',
+  },
 ];
 
 export const achievementsData: AchievementItem[] = [
