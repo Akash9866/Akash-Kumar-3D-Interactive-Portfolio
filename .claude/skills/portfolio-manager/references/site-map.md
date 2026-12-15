@@ -25,7 +25,7 @@ There is no separate "startups" or "conferences" list: a venture is a **project*
 
 ## Quirks you must respect
 
-- **Home hero = `projectsData[0]`.** Always append; never move or remove index 0.
+- **Home hero = `projectsData[0]`.** Always append; never move or remove index 0 — except a `Type: home` request to feature another project, which moves that project to index 0 (the validator allows it only for home requests).
 - **Full-study modals are hand-built** for exactly three slugs
   (`nestle-india-financial-business-analysis`, `mumbai-cleanliness-waste-management`,
   `dps-cafe-operations-observation`). `ProjectDetailPage.tsx` falls back to the Nestlé

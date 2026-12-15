@@ -152,7 +152,7 @@ function runnerState() {
 }
 
 const ACTION = { add: 'ADD', change: 'UPDATE', update: 'UPDATE', remove: 'REMOVE' };
-const SECTIONS = ['project', 'internship', 'research', 'certification', 'achievement', 'leadership', 'education'];
+const SECTIONS = ['home', 'project', 'internship', 'research', 'certification', 'achievement', 'leadership', 'education'];
 
 /** A Google Drive/Docs link must open without signing in, or the site would show a dead button. */
 async function privateLinkProblem(links) {
@@ -228,12 +228,14 @@ for (const job of jobs.filter((j) => j.type === 'process')) {
   }
 
   const action = ACTION[job.action.toLowerCase()];
-  const section = job.section.toLowerCase();
+  const section = job.section.toLowerCase().replace(/\s*page$/, ''); // 'Home page' -> 'home'
   const missing = [];
   if (!action) missing.push('What to do');
   if (!SECTIONS.includes(section)) missing.push('Section');
   if (!job.name) missing.push('Name');
   if (action === 'ADD' && !job.details) missing.push('Details');
+  if (section === 'home' && action !== 'UPDATE') missing.push('What to do = Change (the home page can only be changed)');
+  if (section === 'home' && !job.details) missing.push('Details (what to change on the home page)');
   if (missing.length) {
     await setRow(job.id, { status: 'Needs info', preview: '', message: `Please fill in: ${missing.join(', ')}. Then untick and tick Send to agent.` });
     continue;

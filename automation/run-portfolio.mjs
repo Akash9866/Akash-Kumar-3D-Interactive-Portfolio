@@ -55,6 +55,7 @@ const VERIFY = '.claude/skills/portfolio-manager/scripts/verify.sh';
 // Page where a change can be seen. Entries with their own page use it; others (and
 // removals, whose page no longer exists) use their section's listing page.
 const SECTION_PATH = {
+  home: '/',
   project: '/projects',
   research: '/research',
   internship: '/internships',
@@ -307,6 +308,8 @@ let requestText = arg('--text');
 if (!requestText && arg('--request')) requestText = readFileSync(arg('--request'), 'utf8');
 if (!requestText?.trim()) fail('No request given (use --request <file> or --text "...")');
 if (state.pending[reqId]) fail(`"${reqId}" is already awaiting approval`);
+// A home-page request may change which project is featured (projectsData[0]).
+if (/^Type:\s*home\b/im.test(requestText)) process.env.PM_ALLOW_HOMEPAGE_CHANGE = '1';
 const notesFile = join(PM_HOME, 'inbox', `${reqId}.txt`);
 writeFileSync(notesFile, requestText);
 log(`Request ${reqId} (${MODE})`);

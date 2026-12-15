@@ -21,7 +21,8 @@ site still builds. You do not redesign anything.
    field empty (`''`, `null`, omit optional fields) — never guess. The validator
    rejects any number in new text that is not in the notes.
 3. **Append, don't reorder.** New entries go at the **end** of their array.
-   `projectsData[0]` is the home-page hero and must never change.
+   `projectsData[0]` is the home-page hero and must never change, except in a
+   `Type: home` request that asks to feature a different project (see `content-types.md`).
 4. **Never deploy, commit, push, install packages, or run destructive commands.**
    The runner commits and deploys after you report success. Do not run
    `npm run deploy`, `wrangler`, `git commit`, `git push`, `git reset --hard`, `rm`.
@@ -35,7 +36,7 @@ Requests arrive like this (fields may be missing or messy):
 
 ```
 Action: ADD | UPDATE | REMOVE
-Type: project | research | internship | certification | achievement | education | leadership
+Type: home | project | research | internship | certification | achievement | education | leadership
 Title: <name of the thing>
 Notes: <rough free text — what it was, what I did, tools, results, links>
 Links: <optional URLs>

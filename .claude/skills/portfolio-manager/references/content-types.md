@@ -135,6 +135,21 @@ new degree should go first — that is a reorder and needs a human).
 **Required:** organisation, role, at least one contribution.
 `summary` one first-person sentence. `contributions` 2–5 first-person sentences.
 
+## home (the home page, UPDATE only)
+
+The home page (`src/pages/EditorialHomePage.tsx`) renders from data; change the data, never the page.
+
+| What the notes ask | Edit |
+|---|---|
+| Headline under my name | `profileData.headline` in `src/data/profile.ts` |
+| Intro paragraph | `profileData.homepageIntro` |
+| Programme / institution line | `profileData.currentProgramme`, `profileData.institution` |
+| The three highlight cards | `profileData.recruiterHighlights` (`metric`, `label`, `detail`); keep exactly 3 cards unless the notes say otherwise |
+| Featured project | MOVE the named existing project to the first position of `projectsData` (cut the whole object, paste it first; change nothing inside it). Only allowed in a `Type: home` request. The project must already exist; if not, `needs_info` |
+| Email or LinkedIn shown | `contactData` in `src/data/contact.ts` |
+
+Rules: ADD and REMOVE are not valid for the home page (`needs_info`). Use the new wording exactly as the notes give it when they quote it; otherwise write it in the site's voice. Text hard-coded in the page itself (for example the internship company buttons) cannot be changed by this skill: stop with `needs_manual` and say which text. `url_path` in the report is `/`.
+
 ## profile / contact (UPDATE only)
 
 Only change the specific field the notes name (e.g. `nowSummary`, a social link,
