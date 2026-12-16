@@ -188,7 +188,13 @@ if (!jobs.length) {
 log(`Found ${jobs.length} job(s): ${jobs.map((j) => `${j.type}:${j.id}`).join(', ')}`);
 
 // 1) decisions first, so an approval publishes only what you have already seen
+const publishedThisRun = new Set();
 for (const job of jobs.filter((j) => j.type !== 'process')) {
+  // An earlier approval in this run already published it (approving publishes every waiting update).
+  if (publishedThisRun.has(job.id)) {
+    log(`${job.type} ${job.id}: already published earlier in this run`);
+    continue;
+  }
   if (DRY) {
     log(`[dry-run] would ${job.type} ${job.id}`);
     continue;
@@ -198,6 +204,7 @@ for (const job of jobs.filter((j) => j.type !== 'process')) {
   if (job.type === 'approve') {
     if (res.status === 'success') {
       for (const pid of res.published_request_ids || [job.id]) {
+        publishedThisRun.add(pid);
         await setRow(pid, {
           status: 'Live ✅',
           preview: '',
