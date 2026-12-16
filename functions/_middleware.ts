@@ -75,6 +75,11 @@ const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'An AI agent built with Claude Code and a custom Agent Skill that turns rough notes into guarded, verified updates to this portfolio website.',
   },
+  '/projects/competitor-intelligence-agent-n8n-claude': {
+    title: 'Competitor Intelligence Agent — n8n and Claude — Akash Kumar',
+    description:
+      'Team project: a Claude agent orchestrated by a 30-node n8n workflow that builds a competitor analysis and decision brief for boAt in about 4–9 minutes.',
+  },
   '/education': {
     title: 'Education & Academic Credentials — Akash Kumar',
     description:
