@@ -104,6 +104,8 @@ const BANNED = [
   'robust', 'world-class', 'unlock', 'empower', 'elevate', "in today's", 'in today’s',
   'fast-paced', 'tapestry', 'holistic', 'paradigm', 'groundbreaking', 'unparalleled',
   'best-in-class', 'transformative', 'harness',
+  // team-size labels the owner does not want on the site
+  'group project', 'team project', 'individual project', 'my team and i',
 ];
 
 const cur = await loadData(root);

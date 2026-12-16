@@ -27,6 +27,8 @@ first-person. New copy must be indistinguishable from it.
 
 ## Do not write
 
+- Team-size labels anywhere (tagline, summary, type, tags, link-preview text): no "group project", "team project", "individual project", "solo", "my team and I". Describe the project itself; "I" or "we" as plain pronouns are fine.
+
 - Generic AI vocabulary (rejected by the validator): leverage, cutting-edge,
   seamless, synergy, passionate, spearheaded, revolutionise, game-changer, delve,
   robust, world-class, unlock, empower, elevate, "in today's…", fast-paced, tapestry,

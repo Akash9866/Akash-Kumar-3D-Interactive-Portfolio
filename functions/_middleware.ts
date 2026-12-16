@@ -48,7 +48,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   '/projects/nestle-india-financial-business-analysis': {
     title: 'Financial and Business Analysis of Nestlé India Limited — Akash Kumar',
     description:
-      'Group academic project evaluating Nestlé India Limited’s financial performance, DuPont ROE, cash flow, and peer valuation using Bloomberg Terminal.',
+      'Academic project evaluating Nestlé India Limited’s financial performance, DuPont ROE, cash flow, and peer valuation using Bloomberg Terminal.',
   },
   '/projects/mumbai-cleanliness-waste-management': {
     title: 'Mumbai Cleanliness and Waste Management Project — Akash Kumar',
@@ -78,7 +78,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   '/projects/competitor-intelligence-agent-n8n-claude': {
     title: 'Competitor Intelligence Agent — n8n and Claude — Akash Kumar',
     description:
-      'Team project: a Claude agent orchestrated by a 30-node n8n workflow that builds a competitor analysis and decision brief for boAt in about 4–9 minutes.',
+      'A Claude agent orchestrated by a 30-node n8n workflow that builds a competitor analysis and decision brief for boAt in about 4–9 minutes.',
   },
   '/projects/smart-pricing-engine-n8n-claude': {
     title: 'Smart Pricing Engine — n8n and Claude — Akash Kumar',

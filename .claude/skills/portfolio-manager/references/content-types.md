@@ -61,10 +61,10 @@ Missing any → `needs_info`.
 | `title` | Title from notes, title-cased; add ` — <short descriptor>` only if the name alone is unclear (pattern: `Artha — Financial Behaviour and Savings App`) |
 | `tagline` | One sentence, 15–28 words: what it is + the defining fact. No full stop–less fragments |
 | `category` | 2–4 areas joined by ` \| `; include one Projects-page filter phrase if it honestly fits |
-| `projectType` | e.g. `Group project`, `Individual project`, `Academic innovation project`, `Entrepreneurial Venture & Startup Initiative`, `Client project`. Only "Group" if notes say team/group/we |
+| `projectType` | A descriptive kind of project, e.g. `Academic innovation project`, `Entrepreneurial Venture & Startup Initiative`, `Operations observation exercise`. **Never** `Group project`, `Individual project`, `Team project` or any label about who did it; if nothing else fits, omit the field |
 | `companyOrContext` | Organisation or context, e.g. `Ola Electric (WeSchool Academic Project)` |
 | `keyTool` | The single most important tool/method named in the notes |
-| `tags` | 4–5 short tags: categories + key tool + type |
+| `tags` | 4–5 short tags: categories + key tool; never a `Group Project` / `Individual Project` tag |
 | `summary` | 60–100 words, structure in `writing-style.md` |
 | `date` | Only if the notes give one (e.g. `Nov 2026`); else `''` |
 | `coverImage` | `null` unless an https image URL is given |

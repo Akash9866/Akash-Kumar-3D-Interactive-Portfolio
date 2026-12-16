@@ -6,9 +6,8 @@ export const projectsData: ProjectItem[] = [
     slug: 'nestle-india-financial-business-analysis',
     title: 'Financial and Business Analysis of Nestlé India Limited',
     tagline:
-      'Group academic project where we evaluated Nestlé India Limited’s financial performance and business position using the Bloomberg Terminal.',
+      'Academic project evaluating Nestlé India Limited’s financial performance and business position using the Bloomberg Terminal.',
     category: 'Financial Analysis | Business Strategy | Corporate Analysis',
-    projectType: 'Group project',
     companyOrContext: 'Nestlé India Limited (WeSchool Academic Project)',
     keyTool: 'Bloomberg Terminal',
     tags: [
@@ -16,10 +15,9 @@ export const projectsData: ProjectItem[] = [
       'Business Strategy',
       'Corporate Analysis',
       'Bloomberg Terminal',
-      'Group Project',
     ],
     summary:
-      'In this group academic project at WeSchool, my team and I conducted a financial and business analysis of Nestlé India Limited. We used the Bloomberg Terminal as a financial research tool to access company data and evaluate Nestlé India’s financial performance and broader competitive position. Our work examined company operations, financial statement interpretation, key financial ratios and performance indicators, revenue and profitability trends, and strategic industry observations.',
+      'In this academic project at WeSchool, we conducted a financial and business analysis of Nestlé India Limited. We used the Bloomberg Terminal as a financial research tool to access company data and evaluate Nestlé India’s financial performance and broader competitive position. Our work examined company operations, financial statement interpretation, key financial ratios and performance indicators, revenue and profitability trends, and strategic industry observations.',
     date: '',
     coverImage: null,
     visualTheme: 'blue',
@@ -257,12 +255,11 @@ export const projectsData: ProjectItem[] = [
     tagline:
       'An AI agent I built using Claude Code and a custom Agent Skill that turns rough notes into guarded, verified updates to this portfolio website.',
     category: 'Product Innovation | AI Agents | Automation | Developer Tooling',
-    projectType: 'Individual project',
     companyOrContext: 'Independent / Personal Project',
     keyTool: 'Claude Code (Custom Agent Skill)',
-    tags: ['AI Agents', 'Automation', 'Claude Code', 'Agent Skills', 'Individual Project'],
+    tags: ['AI Agents', 'Automation', 'Claude Code', 'Agent Skills'],
     summary:
-      'In this individual project, I built an AI agent that maintains this portfolio website, after finding that describing changes in Google Antigravity gave inconsistent, off-target results. I log rough notes in a Google Sheet; a Google Apps Script bridge forwards them every two hours to a Mac sync script, and Claude Code runs headless with a custom Agent Skill, gated by file-scope, content, type, and build checks, before deploying to a Cloudflare Pages preview that goes live only after I approve it. All 9 planted faults were blocked in testing, and the first real update went live on 6 Dec 2026.',
+      'I built an AI agent that maintains this portfolio website, after finding that describing changes in Google Antigravity gave inconsistent, off-target results. I log rough notes in a Google Sheet; a Google Apps Script bridge forwards them every two hours to a Mac sync script, and Claude Code runs headless with a custom Agent Skill, gated by file-scope, content, type, and build checks, before deploying to a Cloudflare Pages preview that goes live only after I approve it. All 9 planted faults were blocked in testing, and the first real update went live on 6 Dec 2026.',
     date: 'Dec 2026',
     coverImage: null,
     visualTheme: 'indigo',
@@ -293,14 +290,13 @@ export const projectsData: ProjectItem[] = [
     slug: 'competitor-intelligence-agent-n8n-claude',
     title: 'Competitor Intelligence Agent — n8n and Claude',
     tagline:
-      'Team project where we built a Claude agent, orchestrated by a 30-node n8n workflow, that produces a competitor analysis and decision brief in about 4–9 minutes.',
+      'A Claude agent, orchestrated by a 30-node n8n workflow, that produces a competitor analysis and decision brief in about 4–9 minutes.',
     category: 'Market Intelligence | AI Agents | Automation | Product Innovation',
-    projectType: 'Group project',
     companyOrContext: 'boAt (NAT 2 Course Project — AI-Powered Business Solution Using Claude)',
     keyTool: 'Claude Code orchestrated by n8n',
-    tags: ['AI Agents', 'Market Intelligence', 'Claude', 'n8n', 'Group Project'],
+    tags: ['AI Agents', 'Market Intelligence', 'Claude', 'n8n'],
     summary:
-      'In this group project for the NAT 2 course, my team and I built a reusable competitor intelligence agent for a consulting use case, with boAt as the case company, because a competitor analysis takes an analyst 3–5 days. A consultant enters a client brief, and Claude, orchestrated by a 30-node n8n workflow running locally in Docker, reads every client file, researches the web, builds a structured competitor analysis, checks and fixes its own work, and writes a decision brief. The demo run on boAt took 4.0 minutes and passed 19 of 19 automatic checks.',
+      'For the NAT 2 course, we built a reusable competitor intelligence agent for a consulting use case, with boAt as the case company, because a competitor analysis takes an analyst 3–5 days. A consultant enters a client brief, and Claude, orchestrated by a 30-node n8n workflow running locally in Docker, reads every client file, researches the web, builds a structured competitor analysis, checks and fixes its own work, and writes a decision brief. The demo run on boAt took 4.0 minutes and passed 19 of 19 automatic checks.',
     date: 'Dec 2026',
     coverImage: null,
     visualTheme: 'slate',
@@ -333,10 +329,9 @@ export const projectsData: ProjectItem[] = [
     tagline:
       'A competitive pricing workflow I built in n8n with Claude that finds competitor prices on the web, works out real prices after discounts, and flags significant price gaps.',
     category: 'Pricing Strategy | AI Agents | Automation | Product Innovation',
-    projectType: 'Individual project',
     companyOrContext: 'n8n and Claude Code Workflow (boAt Headphones Demo)',
     keyTool: 'n8n with Claude Code',
-    tags: ['Pricing Strategy', 'AI Agents', 'n8n', 'Claude', 'Individual Project'],
+    tags: ['Pricing Strategy', 'AI Agents', 'n8n', 'Claude'],
     summary:
       'In this project, I built a competitive pricing workflow in n8n, with 27 nodes in 6 stages, that runs Claude Code through a small bridge on my Mac using the Claude plan, so no API keys are needed. Started from a form or a daily schedule, Claude searches the web for competitor prices and verifies product matches and offers; the workflow then standardises the data, works out real prices after discounts, applies a pricing engine with discount tiers and profit impact, and flags significant price gaps. Claude writes AI insights for a dashboard with an optional email report. I tested it with a boAt headphones demo dashboard.',
     date: 'Dec 2026',
