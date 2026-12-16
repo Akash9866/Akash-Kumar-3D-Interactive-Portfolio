@@ -80,6 +80,11 @@ const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'Team project: a Claude agent orchestrated by a 30-node n8n workflow that builds a competitor analysis and decision brief for boAt in about 4–9 minutes.',
   },
+  '/projects/smart-pricing-engine-n8n-claude': {
+    title: 'Smart Pricing Engine — n8n and Claude — Akash Kumar',
+    description:
+      'A 27-node n8n workflow with Claude that finds competitor prices on the web, works out real prices after discounts, and flags significant price gaps.',
+  },
   '/education': {
     title: 'Education & Academic Credentials — Akash Kumar',
     description:
