@@ -14,6 +14,32 @@ import { EditorialHomePage } from './pages/EditorialHomePage';
 // The home page ships in the main bundle; every other page is its own small chunk.
 // All of them are prefetched once the browser is idle (see App), so moving between
 // pages stays instant while the first visit downloads far less JavaScript.
+/**
+ * After a new deploy, a tab opened earlier still asks for the old page files,
+ * which no longer exist. Reload once to pick up the new version instead of
+ * showing a broken page; the flag stops a reload loop if something else is wrong.
+ */
+const RELOAD_FLAG = 'portfolio-chunk-reload';
+function withReloadOnStaleChunk<T>(load: () => Promise<T>) {
+  return () =>
+    load()
+      .then((mod) => {
+        try { sessionStorage.removeItem(RELOAD_FLAG); } catch { /* storage blocked */ }
+        return mod;
+      })
+      .catch((err) => {
+        let reloaded = false;
+        try { reloaded = sessionStorage.getItem(RELOAD_FLAG) === '1'; } catch { /* storage blocked */ }
+        if (!reloaded) {
+          try { sessionStorage.setItem(RELOAD_FLAG, '1'); } catch { /* storage blocked */ }
+          window.location.reload();
+          return new Promise<T>(() => undefined);
+        }
+        throw err;
+      });
+}
+
+// Plain imports (used for background prefetch: a failure there is ignored).
 const pageLoaders = {
   about: () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
   internships: () => import('./pages/InternshipsPage').then((m) => ({ default: m.InternshipsPage })),
@@ -28,17 +54,17 @@ const pageLoaders = {
   documents: () => import('./pages/DocumentsPage').then((m) => ({ default: m.DocumentsPage })),
 };
 
-const AboutPage = lazy(pageLoaders.about);
-const InternshipsPage = lazy(pageLoaders.internships);
-const ProjectsPage = lazy(pageLoaders.projects);
-const ResearchPage = lazy(pageLoaders.research);
-const EducationPage = lazy(pageLoaders.education);
-const LeadershipPage = lazy(pageLoaders.leadership);
-const CertificationsPage = lazy(pageLoaders.certifications);
-const ToolsPage = lazy(pageLoaders.tools);
-const ContactPage = lazy(pageLoaders.contact);
-const ProjectDetailPage = lazy(pageLoaders.projectDetail);
-const DocumentsPage = lazy(pageLoaders.documents);
+const AboutPage = lazy(withReloadOnStaleChunk(pageLoaders.about));
+const InternshipsPage = lazy(withReloadOnStaleChunk(pageLoaders.internships));
+const ProjectsPage = lazy(withReloadOnStaleChunk(pageLoaders.projects));
+const ResearchPage = lazy(withReloadOnStaleChunk(pageLoaders.research));
+const EducationPage = lazy(withReloadOnStaleChunk(pageLoaders.education));
+const LeadershipPage = lazy(withReloadOnStaleChunk(pageLoaders.leadership));
+const CertificationsPage = lazy(withReloadOnStaleChunk(pageLoaders.certifications));
+const ToolsPage = lazy(withReloadOnStaleChunk(pageLoaders.tools));
+const ContactPage = lazy(withReloadOnStaleChunk(pageLoaders.contact));
+const ProjectDetailPage = lazy(withReloadOnStaleChunk(pageLoaders.projectDetail));
+const DocumentsPage = lazy(withReloadOnStaleChunk(pageLoaders.documents));
 
 /** Warm every page chunk in the background once the first view has rendered. */
 function prefetchPagesWhenIdle() {
@@ -50,6 +76,33 @@ function prefetchPagesWhenIdle() {
   const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
   if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
   else window.setTimeout(run, 1500);
+}
+
+/** Keeps the rest of the site usable if one page's code cannot be loaded. */
+class PageLoadBoundary extends React.Component<{ resetKey: string; children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.failed) this.setState({ failed: false });
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="py-12 space-y-4" role="alert">
+        <p className="text-lg font-semibold text-zinc-900">This page couldn’t load.</p>
+        <p className="text-zinc-600">Please refresh to get the latest version of the site.</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-50"
+        >
+          Refresh
+        </button>
+      </div>
+    );
+  }
 }
 
 /**
@@ -110,6 +163,7 @@ export default function App() {
             {currentPath === '/' && (
               <EditorialHomePage onNavigate={navigate} />
             )}
+            <PageLoadBoundary resetKey={currentPath}>
             <Suspense fallback={<RouteLoadingSkeleton />}>
             {currentPath === '/projects' && (
               <ProjectsPage onNavigate={navigate} />
@@ -141,6 +195,7 @@ export default function App() {
                 <DocumentsPage onNavigate={navigate} />
               )}
             </Suspense>
+            </PageLoadBoundary>
           </main>
 
           <Footer onNavigate={navigate} />
