@@ -65,30 +65,21 @@ export default defineConfig(() => {
       },
       rollupOptions: {
         output: {
+          // Match whole package names. A loose `includes('react')` used to pull
+          // react-redux (a recharts dependency) into vendor-react, which made every
+          // page load the 460 KB chart bundle. Chart code now stays with the one
+          // lazy chart component that uses it.
           manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (id.includes('three')) {
-                return 'vendor-three';
-              }
-              if (id.includes('recharts') || id.includes('d3-') || id.includes('victory')) {
-                return 'vendor-charts';
-              }
-              if (id.includes('lucide-react')) {
-                return 'vendor-icons';
-              }
-              if (id.includes('gsap')) {
-                return 'vendor-gsap';
-              }
-              if (id.includes('firebase')) {
-                return 'vendor-firebase';
-              }
-              if (id.includes('motion')) {
-                return 'vendor-motion';
-              }
-              if (id.includes('react') || id.includes('react-dom') || id.includes('scheduler')) {
-                return 'vendor-react';
-              }
-            }
+            const m = id.match(/node_modules\/(@[^/]+\/[^/]+|[^/]+)\//g);
+            if (!m) return undefined;
+            const pkg = m[m.length - 1].replace(/^node_modules\//, '').replace(/\/$/, '');
+            if (pkg === 'react' || pkg === 'react-dom' || pkg === 'scheduler') return 'vendor-react';
+            if (pkg === 'lucide-react') return 'vendor-icons';
+            if (pkg === 'firebase' || pkg.startsWith('@firebase/')) return 'vendor-firebase';
+            if (pkg === 'three') return 'vendor-three';
+            if (pkg === 'gsap') return 'vendor-gsap';
+            if (pkg === 'motion' || pkg === 'framer-motion' || pkg.startsWith('motion-')) return 'vendor-motion';
+            return undefined;
           },
         },
       },

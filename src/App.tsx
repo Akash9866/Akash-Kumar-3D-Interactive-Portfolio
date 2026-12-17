@@ -11,21 +11,46 @@ import { Footer } from './components/Footer';
 import { AmbientParticles } from './components/AmbientParticles';
 import { EditorialHomePage } from './pages/EditorialHomePage';
 
-import { AboutPage } from './pages/AboutPage';
-import { InternshipsPage } from './pages/InternshipsPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { ResearchPage } from './pages/ResearchPage';
-import { EducationPage } from './pages/EducationPage';
-import { LeadershipPage } from './pages/LeadershipPage';
-import { CertificationsPage } from './pages/CertificationsPage';
-import { ToolsPage } from './pages/ToolsPage';
-import { ContactPage } from './pages/ContactPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
+// The home page ships in the main bundle; every other page is its own small chunk.
+// All of them are prefetched once the browser is idle (see App), so moving between
+// pages stays instant while the first visit downloads far less JavaScript.
+const pageLoaders = {
+  about: () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+  internships: () => import('./pages/InternshipsPage').then((m) => ({ default: m.InternshipsPage })),
+  projects: () => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
+  research: () => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchPage })),
+  education: () => import('./pages/EducationPage').then((m) => ({ default: m.EducationPage })),
+  leadership: () => import('./pages/LeadershipPage').then((m) => ({ default: m.LeadershipPage })),
+  certifications: () => import('./pages/CertificationsPage').then((m) => ({ default: m.CertificationsPage })),
+  tools: () => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })),
+  contact: () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+  projectDetail: () => import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })),
+  documents: () => import('./pages/DocumentsPage').then((m) => ({ default: m.DocumentsPage })),
+};
 
-// Lazy-load truly heavy standalone subviews to keep initial bundle lean
-const DocumentsPage = lazy(() =>
-  import('./pages/DocumentsPage').then((m) => ({ default: m.DocumentsPage }))
-);
+const AboutPage = lazy(pageLoaders.about);
+const InternshipsPage = lazy(pageLoaders.internships);
+const ProjectsPage = lazy(pageLoaders.projects);
+const ResearchPage = lazy(pageLoaders.research);
+const EducationPage = lazy(pageLoaders.education);
+const LeadershipPage = lazy(pageLoaders.leadership);
+const CertificationsPage = lazy(pageLoaders.certifications);
+const ToolsPage = lazy(pageLoaders.tools);
+const ContactPage = lazy(pageLoaders.contact);
+const ProjectDetailPage = lazy(pageLoaders.projectDetail);
+const DocumentsPage = lazy(pageLoaders.documents);
+
+/** Warm every page chunk in the background once the first view has rendered. */
+function prefetchPagesWhenIdle() {
+  const run = () => {
+    // Documents pulls in Firebase; it is only fetched when that page is opened.
+    const { documents: _skip, ...rest } = pageLoaders;
+    Object.values(rest).forEach((load) => load().catch(() => undefined));
+  };
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
+  else window.setTimeout(run, 1500);
+}
 
 /**
  * Lightweight, zero-layout-shift route skeleton placeholder
@@ -48,6 +73,11 @@ export default function App() {
   useEffect(() => {
     applyDocumentMetadata(currentPath);
   }, [currentPath]);
+
+  useEffect(() => {
+    if (document.readyState === 'complete') prefetchPagesWhenIdle();
+    else window.addEventListener('load', prefetchPagesWhenIdle, { once: true });
+  }, []);
 
   const projectSlug = currentPath.startsWith('/projects/')
     ? currentPath.replace('/projects/', '')
@@ -76,10 +106,11 @@ export default function App() {
           <AmbientParticles />
 
           <main className="grow px-4 pt-5 pb-8 sm:p-6 lg:px-12 md:py-24 w-full max-w-4xl mx-auto relative z-10">
-            {/* Immediate 0ms synchronous render for all core pages */}
+            {/* Home renders immediately; other pages arrive as prefetched chunks */}
             {currentPath === '/' && (
               <EditorialHomePage onNavigate={navigate} />
             )}
+            <Suspense fallback={<RouteLoadingSkeleton />}>
             {currentPath === '/projects' && (
               <ProjectsPage onNavigate={navigate} />
             )}
@@ -106,9 +137,6 @@ export default function App() {
             {projectSlug && (
               <ProjectDetailPage slug={projectSlug} onNavigate={navigate} />
             )}
-
-            {/* Standalone heavy views loaded on demand */}
-            <Suspense fallback={<RouteLoadingSkeleton />}>
               {currentPath === '/documents' && (
                 <DocumentsPage onNavigate={navigate} />
               )}
