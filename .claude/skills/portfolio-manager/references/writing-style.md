@@ -19,7 +19,7 @@ first-person. New copy must be indistinguishable from it.
 
 ## Project summary structure (60–100 words, one paragraph)
 
-1. **Context** — what it was and where: "In this group academic project at WeSchool, my team and I…"
+1. **Context** — what it was and where: "In this academic project at WeSchool, we analysed…"
 2. **Objective / problem** — the question or goal.
 3. **Approach** — methods, data sources, tools.
 4. **Contribution / output** — what was produced (analysis, prototype, recommendations).
