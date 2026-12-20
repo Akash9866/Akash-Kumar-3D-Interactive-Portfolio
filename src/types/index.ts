@@ -19,6 +19,8 @@ export interface ProfileData {
   headline: string;
   heroStatement: string;
   homepageIntro: string;
+  /** Intro sentence shown under the Projects page heading. */
+  projectsIntro?: string;
   focusAreas: string[];
   bio: string[];
   nowSummary: {
@@ -120,7 +122,12 @@ export interface ProjectItem {
   hasFullStudy?: boolean;
   fullStudyLabel?: string;
   keyOutcomes?: { label: string; value: string }[];
+  /** true = listed in the home page's "Selected Work" index (data order). */
   featured: boolean;
+  /** Optional short name, badge and one-line summary for the home page index. */
+  homeTitle?: string;
+  homeBadge?: string;
+  homeSummary?: string;
   areasToDocument: string[];
   supportingAssetsNote: string;
   toConfirmNote: string;

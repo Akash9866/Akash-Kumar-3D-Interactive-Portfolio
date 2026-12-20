@@ -30,10 +30,16 @@ There is no separate "startups" or "conferences" list: a venture is a **project*
   (`nestle-india-financial-business-analysis`, `mumbai-cleanliness-waste-management`,
   `dps-cafe-operations-observation`). `ProjectDetailPage.tsx` falls back to the Nestlé
   modal for any other slug, so new projects must not set `hasFullStudy: true`.
-- **Projects page filters** are fixed: `Financial Analysis`, `Social Innovation`,
+- **Projects page filters** are fixed: `AI Agents`, `Financial Analysis`, `Social Innovation`,
   `Product Innovation`, `Business Operations`, `Entrepreneurship`. A project appears
   under a filter when its `category` contains that phrase. Include at least one of
   them in `category` when it honestly fits; otherwise it shows only under "All".
+- **The home page "Selected Work & Credentials" index is built from data.** Every
+  project with `featured: true` gets a row (its `homeTitle`, `homeBadge`, `homeSummary`,
+  falling back to title / keyTool / tagline), and the counts and lists for projects,
+  research, education, internships, leadership, certifications and tools are computed
+  from their data files. Never edit `EditorialHomePage.tsx` for content; new entries
+  appear there automatically. The Projects page intro is `profileData.projectsIntro`.
 - **Leadership page hides three achievements** by id (`ach-vetcurekart-grant`,
   `ach-iim-kashipur-finalist`, `ach-digipivot-2026`) because they are shown elsewhere.
   New achievements appear there automatically — no code change needed.

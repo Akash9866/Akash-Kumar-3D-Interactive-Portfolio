@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { RoutePath } from '../router';
 import { projectsData } from '../data/projects';
+import { profileData } from '../data/profile';
 import { ProjectItem } from '../types';
 import { ProjectCard } from '../components/ProjectCard';
 import { CaseStudyModal } from '../components/CaseStudyModal';
@@ -36,6 +37,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
   const categories = [
     'All',
+    'AI Agents',
     'Financial Analysis',
     'Social Innovation',
     'Product Innovation',
@@ -68,7 +70,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           Projects
         </h1>
         <p className="text-[14.5px] sm:text-base text-zinc-600 leading-relaxed max-w-2xl">
-          Structured case studies spanning corporate financial evaluation on Bloomberg Terminal, civic technology, behavioural fintech with live interactive prototypes, operations benchmarking, and venture entrepreneurship.
+          {profileData.projectsIntro ??
+            'Case studies spanning business strategy, research, product innovation, and AI automation.'}
         </p>
       </div>
 

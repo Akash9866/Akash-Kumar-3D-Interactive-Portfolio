@@ -228,7 +228,7 @@ if (head) {
 
   if (notesPath) {
     const notes = readFileSync(notesPath, 'utf8');
-    const numIn = (s: string) => (s.match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, ''));
+    const numIn = (s: string) => (s.replace(/#[0-9a-fA-F]{6}\b/g, '').match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, ''));
     const allowed = new Set(numIn(notes));
     // Today's date parts are allowed (sitemap lastmod is not data, but be lenient on years).
     const missing = new Set<string>();

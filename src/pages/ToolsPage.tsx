@@ -9,6 +9,8 @@ import {
   MessageSquare,
   FlaskConical,
   Wrench,
+  Bot,
+  Workflow,
 } from 'lucide-react';
 
 interface ToolsPageProps {
@@ -17,6 +19,8 @@ interface ToolsPageProps {
 
 const getToolIcon = (name: string) => {
   const lower = name.toLowerCase();
+  if (lower.includes('claude')) return <Bot className="w-5 h-5" />;
+  if (lower.includes('n8n')) return <Workflow className="w-5 h-5" />;
   if (lower.includes('bloomberg')) return <BarChart3 className="w-5 h-5" />;
   if (lower.includes('meta ads')) return <Megaphone className="w-5 h-5" />;
   if (lower.includes('seo')) return <Search className="w-5 h-5" />;
@@ -34,7 +38,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = () => {
           Tools & Stack
         </h1>
         <p className="text-[14.5px] sm:text-base text-zinc-600 max-w-2xl leading-relaxed">
-          Platforms, analytical suites, and research methods I use across digital marketing, performance campaigns, financial analysis, and business design.
+          Platforms, analytical suites, and research methods I use across digital marketing, performance campaigns, financial analysis, business design, and AI automation.
         </p>
       </div>
 

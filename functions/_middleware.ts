@@ -38,12 +38,12 @@ const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title: 'Akash Kumar — Digital Marketing & Business Strategy',
     description:
-      'Explore my portfolio in digital & performance marketing, business strategy, consulting projects, and PGDM Business Design work at WeSchool, Mumbai.',
+      'Explore my portfolio in digital & performance marketing, business strategy, AI agents built with Claude and n8n, and PGDM Business Design work at WeSchool, Mumbai.',
   },
   '/projects': {
     title: 'Projects & Case Studies — Akash Kumar',
     description:
-      'Explore academic, business design, and startup projects including Nestlé India, Mumbai cleanliness, Artha, DP’s Cafe, and VetCureKart.',
+      'Explore academic, business design, startup and AI automation projects, from Nestlé India and Artha to AI agents built with Claude and n8n.',
   },
   '/projects/nestle-india-financial-business-analysis': {
     title: 'Financial and Business Analysis of Nestlé India Limited — Akash Kumar',
@@ -128,7 +128,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   '/tools': {
     title: 'Tools, Platforms & Analytical Skills — Akash Kumar',
     description:
-      'Platforms and methods used across Bloomberg Terminal, Meta Ads Manager, SEO visibility, Power BI, Google Forms, and ANOVA.',
+      'Platforms and methods used across Claude Code, n8n, Bloomberg Terminal, Meta Ads Manager, SEO visibility, Power BI, Google Forms, and ANOVA.',
   },
   '/documents': {
     title: 'Document Vault — Akash Kumar',

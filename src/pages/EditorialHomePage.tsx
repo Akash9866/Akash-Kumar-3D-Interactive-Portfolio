@@ -3,6 +3,13 @@ import { RoutePath, prefetchRoute } from '../router';
 import { profileData } from '../data/profile';
 import { projectsData } from '../data/projects';
 import { contactData } from '../data/contact';
+import { researchData } from '../data/research';
+import { internshipsData } from '../data/internships';
+import {
+  educationData,
+  leadershipData,
+  certificationsData,
+} from '../data/education';
 import { ProjectCoverBanner } from '../components/ProjectCard';
 import {
   ArrowRight,
@@ -22,90 +29,86 @@ export const EditorialHomePage: React.FC<EditorialHomePageProps> = ({
 }) => {
   const featuredProject = projectsData[0];
 
+  // Everything in this index is built from the data files, so new or edited
+  // entries (including ones made by the portfolio agent) show up here
+  // automatically. Nothing below should name a specific project or count.
+  const joinList = (items: string[]) =>
+    items.length <= 1
+      ? items.join('')
+      : `${items.slice(0, -1).join(', ')} & ${items[items.length - 1]}`;
+  const plural = (n: number, one: string, many: string) =>
+    `${n} ${n === 1 ? one : many}`;
+
+  const activeProjects = projectsData.filter(
+    (p) => p.displayStatus !== 'archived'
+  );
+  const homeName = (p: (typeof projectsData)[number]) =>
+    p.homeTitle || p.title.split(' — ')[0];
+
+  const projectRows = activeProjects
+    .filter((p) => p.featured)
+    .map((p) => ({
+      title: homeName(p),
+      badge: p.homeBadge || p.keyTool,
+      description: p.homeSummary || p.tagline,
+      path: `/projects/${p.slug}` as RoutePath,
+    }));
+
   const directoryRows: {
     title: string;
     badge?: string;
     description: string;
     path: RoutePath;
   }[] = [
-    {
-      title: 'Nestlé India Analysis',
-      badge: 'Bloomberg Terminal · Equity Analysis',
-      description:
-        'Corporate valuation and financial ratio evaluation of Nestlé India Limited conducted via Bloomberg Terminal at WeSchool.',
-      path: '/projects/nestle-india-financial-business-analysis',
-    },
-    {
-      title: 'Mumbai Cleanliness',
-      badge: 'Live Interactive App Prototype',
-      description:
-        'Civic innovation & waste management strategy (“How may we make Mumbai the cleanest city in India?”) with live embedded prototype.',
-      path: '/projects/mumbai-cleanliness-waste-management',
-    },
-    {
-      title: 'Artha — Savings App',
-      badge: 'Live Simulator · ~200 Surveyed',
-      description:
-        'Behavioural savings fintech concept grounded in primary customer research and interactive simulator.',
-      path: '/projects/artha-financial-behaviour-savings-app',
-    },
-    {
-      title: 'DP’s Cafe Operations',
-      badge: 'Field Benchmarks · Process Design',
-      description:
-        'Structured turnaround observation benchmarks (4–5 min idli-vada, 7–8 min dosa) and peak-hour workflow optimization.',
-      path: '/projects/dps-cafe-operations-observation',
-    },
-    {
-      title: 'VetCureKart (Venture)',
-      badge: 'Genesis Startup Finalist',
-      description:
-        'Agribusiness accessibility venture and IIM Kashipur competition finalist addressing veterinary medicine distribution.',
-      path: '/projects/vetcurekart-animal-healthcare-venture',
-    },
+    ...projectRows,
     {
       title: 'All Projects',
-      badge: '5 Flagship Studies',
-      description:
-        'Academic, business design & startup projects including Nestlé India, Mumbai cleanliness, Artha, DP’s Cafe & VetCureKart.',
+      badge: plural(activeProjects.length, 'Project', 'Projects'),
+      description: `Academic, business design, startup and AI automation work, including ${joinList(
+        activeProjects.map(homeName)
+      )}.`,
       path: '/projects',
     },
     {
       title: 'Pensieve (Research)',
-      badge: 'ANOVA Statistics · 2 Papers',
-      description:
-        'Moringa Leaves Extract & Okra research (ANOVA) and Vertical Farming Conference Proceedings.',
+      badge: plural(researchData.length, 'Paper', 'Papers'),
+      description: `${joinList(researchData.map((r) => r.title))}.`,
       path: '/research',
     },
     {
       title: 'Education',
-      description:
-        'PGDM — Business Design at WeSchool (2026–2028 · CGPA: 8/10) & B.Sc. (Hons.) Agriculture at Quantum University (2021–2025 · CGPA: 7.84/10).',
+      description: educationData
+        .map((e) => {
+          const cgpa = e.status.match(/CGPA:\s*[\d.]+\/10/)?.[0];
+          return `${e.degree} (${e.duration}${cgpa ? ` · ${cgpa}` : ''})`;
+        })
+        .join(' · '),
       path: '/education',
     },
     {
       title: 'Internships',
-      badge: '4 Professional Roles',
-      description:
-        'GPC Agrochemicals, PCF Agri Tech, Eco Fast Agri Solutions, and One India Organic marketing and market research roles.',
+      badge: plural(internshipsData.length, 'Professional Role', 'Professional Roles'),
+      description: `Roles at ${joinList(internshipsData.map((i) => i.company))}.`,
       path: '/internships',
     },
     {
       title: 'Leadership Experience',
-      description:
-        'President of the Agriculture Department Club, Sports Department & Chess Vice-Captain, and volunteering.',
+      badge: plural(leadershipData.length, 'Role', 'Roles'),
+      description: leadershipData
+        .map((l) => `${l.role.split(' | ')[0]} (${l.organization.split(',')[0]})`)
+        .join(' · '),
       path: '/leadership',
     },
     {
       title: 'Certifications',
-      description:
-        'Google Digital Marketing & E-commerce, Marketing Analytics, DigiPivot 2026, ISAB Noida & Beekeeping Training.',
+      badge: plural(certificationsData.length, 'Certificate', 'Certificates'),
+      description: `${joinList(certificationsData.map((c) => c.title))}.`,
       path: '/certifications',
     },
     {
       title: 'Tools & Stack',
-      description:
-        'Bloomberg Terminal, Power BI, Meta Ads Manager, SEO visibility tools, Google Forms, and ANOVA.',
+      badge: plural(profileData.toolsStack.length, 'Tool', 'Tools'),
+      description: `${joinList(profileData.toolsStack.map((t) => t.name))}.`,
       path: '/tools',
     },
   ];
@@ -131,36 +134,22 @@ export const EditorialHomePage: React.FC<EditorialHomePageProps> = ({
 
         <div className="text-[15px] sm:text-base text-zinc-800 leading-[1.65] space-y-3.5 md:space-y-4 max-w-2xl">
           <p>
-            My experience spans digital and performance marketing, AI-driven marketing automations, market research, lead generation,
-            audience research, SEO-related activities, marketing performance
-            analysis, startup initiatives, and academic business projects across{' '}
-            <button
-              onClick={() => onNavigate('/internships')}
-              className="underline underline-offset-2 hover:bg-gray-200 hover:text-gray-900 rounded px-0.5 transition-colors cursor-pointer font-medium"
-            >
-              GPC Agrochemicals
-            </button>
-            ,{' '}
-            <button
-              onClick={() => onNavigate('/internships')}
-              className="underline underline-offset-2 hover:bg-gray-200 hover:text-gray-900 rounded px-0.5 transition-colors cursor-pointer font-medium"
-            >
-              PCF Agri Tech
-            </button>
-            ,{' '}
-            <button
-              onClick={() => onNavigate('/internships')}
-              className="underline underline-offset-2 hover:bg-gray-200 hover:text-gray-900 rounded px-0.5 transition-colors cursor-pointer font-medium"
-            >
-              Eco Fast Agri Solutions
-            </button>
-            , and{' '}
-            <button
-              onClick={() => onNavigate('/internships')}
-              className="underline underline-offset-2 hover:bg-gray-200 hover:text-gray-900 rounded px-0.5 transition-colors cursor-pointer font-medium"
-            >
-              One India Organic
-            </button>
+            My experience spans digital and performance marketing, building AI
+            agents with Claude and n8n, market research, lead generation,
+            audience research, SEO, marketing performance analysis, startup
+            initiatives, and academic business projects across{' '}
+            {internshipsData.map((item, idx) => (
+              <React.Fragment key={item.id}>
+                {idx > 0 &&
+                  (idx === internshipsData.length - 1 ? ', and ' : ', ')}
+                <button
+                  onClick={() => onNavigate('/internships')}
+                  className="underline underline-offset-2 hover:bg-gray-200 hover:text-gray-900 rounded px-0.5 transition-colors cursor-pointer font-medium"
+                >
+                  {item.company}
+                </button>
+              </React.Fragment>
+            ))}
             .
           </p>
           <p>
@@ -393,7 +382,7 @@ export const EditorialHomePage: React.FC<EditorialHomePageProps> = ({
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[11px] sm:text-[10px] font-semibold text-zinc-600 uppercase tracking-wider">
-                      Featured Academic Project · {featuredProject.keyTool}
+                      Featured Project · {featuredProject.keyTool}
                     </span>
                   </div>
                   <h2 className="text-[17px] sm:text-lg md:text-xl font-bold text-zinc-900 line-clamp-2 group-hover:text-black transition-colors leading-tight">

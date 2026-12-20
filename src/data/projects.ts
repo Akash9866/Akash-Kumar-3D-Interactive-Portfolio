@@ -32,6 +32,10 @@ export const projectsData: ProjectItem[] = [
       { label: 'P/E Multiple', value: '66.97×' },
     ],
     featured: true,
+    homeTitle: 'Nestlé India Analysis',
+    homeBadge: 'Bloomberg Terminal · Equity Analysis',
+    homeSummary:
+      'Corporate valuation and financial ratio evaluation of Nestlé India Limited conducted via Bloomberg Terminal at WeSchool.',
     areasToDocument: [
       'Company overview and business operations of Nestlé India Limited',
       'Financial statement observations and interpretation',
@@ -81,6 +85,10 @@ export const projectsData: ProjectItem[] = [
       { label: 'Prototype', value: 'Live Web App' },
     ],
     featured: true,
+    homeTitle: 'Mumbai Cleanliness',
+    homeBadge: 'Live Interactive App Prototype',
+    homeSummary:
+      'Civic innovation & waste management strategy (“How may we make Mumbai the cleanest city in India?”) with live embedded prototype.',
     areasToDocument: [
       'Central problem statement: "How may we make Mumbai the cleanest city in India?"',
       'Primary field observations and photographic documentation of urban waste challenges',
@@ -128,6 +136,10 @@ export const projectsData: ProjectItem[] = [
       { label: 'Output', value: 'Live App Prototype' },
     ],
     featured: true,
+    homeTitle: 'Artha — Savings App',
+    homeBadge: 'Live Simulator · ~200 Surveyed',
+    homeSummary:
+      'Behavioural savings fintech concept grounded in primary customer research and interactive simulator.',
     areasToDocument: [
       'Primary user research methodology: ~200 survey responses via Google Forms and 5 in-person interviews',
       'Behavioural insights into individual spending patterns and barriers to consistent saving',
@@ -170,7 +182,11 @@ export const projectsData: ProjectItem[] = [
       { label: 'Table Cycle', value: '20–25 min' },
       { label: 'Prep Range', value: '4–5 / 7–8 min' },
     ],
-    featured: false,
+    featured: true,
+    homeTitle: 'DP’s Cafe Operations',
+    homeBadge: 'Field Benchmarks · Process Design',
+    homeSummary:
+      'Structured turnaround observation benchmarks (4–5 min idli-vada, 7–8 min dosa) and peak-hour workflow optimization.',
     areasToDocument: [
       'Objective of the three-visit operations observation study at DP’s Cafe',
       'Observation methodology and service workflow mapping',
@@ -237,6 +253,10 @@ export const projectsData: ProjectItem[] = [
       { label: 'Domain', value: 'Animal Healthcare' },
     ],
     featured: true,
+    homeTitle: 'VetCureKart (Venture)',
+    homeBadge: 'Genesis Startup Finalist',
+    homeSummary:
+      'Agribusiness accessibility venture and IIM Kashipur competition finalist addressing veterinary medicine distribution.',
     areasToDocument: [
       'Problem exploration: barriers to timely veterinary and animal-medicine accessibility',
       'Participation in the Quantum University Genesis Startup Programme',
@@ -271,7 +291,11 @@ export const projectsData: ProjectItem[] = [
       { label: 'Live Date', value: '6 Dec 2026' },
       { label: 'Billing Model', value: 'Claude Pro Only' },
     ],
-    featured: false,
+    featured: true,
+    homeTitle: 'Portfolio Agent',
+    homeBadge: 'Claude Code · 9 of 9 Faults Blocked',
+    homeSummary:
+      'AI agent that turns rough notes in a Google Sheet into checked, approved updates to this website.',
     areasToDocument: [
       'Problem: describing changes in Google Antigravity gave inconsistent results and sometimes altered unrelated parts of the site',
       'Google Sheet intake synced via a Google Apps Script bridge to a macOS launchd job running every 2 hours',
@@ -308,7 +332,11 @@ export const projectsData: ProjectItem[] = [
       { label: 'Test Runs', value: '5 Runs' },
       { label: 'Run Cost', value: '$0 (Claude Pro)' },
     ],
-    featured: false,
+    featured: true,
+    homeTitle: 'Competitor Intelligence Agent',
+    homeBadge: 'n8n + Claude · 4–9 Minute Briefs',
+    homeSummary:
+      'Claude agent, orchestrated by a 30-node n8n workflow, that turns a client brief into a competitor analysis and decision brief.',
     areasToDocument: [
       'Problem: a competitor analysis takes an analyst 3–5 days',
       'n8n workflow with 30 nodes across 6 stages, running locally in Docker and connected to Claude Code through our own Claude bridge on the Claude Pro plan',
@@ -345,7 +373,11 @@ export const projectsData: ProjectItem[] = [
       { label: 'API Keys', value: 'None Needed' },
       { label: 'Demo Test', value: 'boAt Headphones' },
     ],
-    featured: false,
+    featured: true,
+    homeTitle: 'Smart Pricing Engine',
+    homeBadge: 'n8n + Claude · 27-Node Workflow',
+    homeSummary:
+      'Finds competitor prices on the web, works out real prices after discounts, and flags significant price gaps.',
     areasToDocument: [
       'Trigger: a form or a daily schedule starts the n8n workflow of 27 nodes in 6 stages',
       'Claude web search for competitor prices, followed by Claude verifying that products and offers match',

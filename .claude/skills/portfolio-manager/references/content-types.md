@@ -73,7 +73,10 @@ Missing any → `needs_info`.
 | `hasFullDocument` | `true` only when `documentPath` is set; else `false` |
 | `hasFullStudy` | **omit** (never `true` for new projects) |
 | `keyOutcomes` | Exactly 4 `{ label, value }` pairs when the notes support them (metrics, sample sizes, outputs, tools). Labels 1–2 words, values ≤ 4 words. If fewer than 2 real facts exist, omit the field entirely |
-| `featured` | `false` unless the notes say to feature it |
+| `featured` | `true` (lists it in the home page index); `false` only if the notes say to keep it off the home page |
+| `homeTitle` | Short name for the home index, 1–4 words (e.g. `Artha — Savings App`, `Portfolio Agent`) |
+| `homeBadge` | 2–6 words: key tool + one standout fact from the notes, joined by ` · ` (e.g. `n8n + Claude · 27-Node Workflow`) |
+| `homeSummary` | One sentence, 12–22 words, what it is and does; no new facts beyond the notes |
 | `areasToDocument` | 3–6 short bullet strings summarising the sections of the work (objective, method, analysis, recommendations…), all from the notes |
 | `supportingAssetsNote`, `toConfirmNote` | `''` |
 | `prototypeUrl` / `prototypeType` / `prototypeTitle` | Only if a live demo/app/Figma URL is given: `prototypeType: 'web_app'` (or `'figma'`), title `<Name> Prototype` |
@@ -144,11 +147,13 @@ The home page (`src/pages/EditorialHomePage.tsx`) renders from data; change the 
 | Headline under my name | `profileData.headline` in `src/data/profile.ts` |
 | Intro paragraph | `profileData.homepageIntro` |
 | Programme / institution line | `profileData.currentProgramme`, `profileData.institution` |
-| The three highlight cards | `profileData.recruiterHighlights` (`metric`, `label`, `detail`); keep exactly 3 cards unless the notes say otherwise |
+| The highlight cards | `profileData.recruiterHighlights` (`metric`, `label`, `detail`); keep exactly 4 cards unless the notes say otherwise |
+| Projects page intro | `profileData.projectsIntro` |
+| A project's row in the home index | that project's `homeTitle` / `homeBadge` / `homeSummary`; hide it from the index with `featured: false` |
 | Featured project | MOVE the named existing project to the first position of `projectsData` (cut the whole object, paste it first; change nothing inside it). Only allowed in a `Type: home` request. The project must already exist; if not, `needs_info` |
 | Email or LinkedIn shown | `contactData` in `src/data/contact.ts` |
 
-Rules: ADD and REMOVE are not valid for the home page (`needs_info`). Use the new wording exactly as the notes give it when they quote it; otherwise write it in the site's voice. Text hard-coded in the page itself (for example the internship company buttons) cannot be changed by this skill: stop with `needs_manual` and say which text. `url_path` in the report is `/`.
+Rules: ADD and REMOVE are not valid for the home page (`needs_info`). Use the new wording exactly as the notes give it when they quote it; otherwise write it in the site's voice. The index rows, counts and the internship company links are generated from the data files, so they update by themselves. Text still hard-coded in the page itself (the call-to-action paragraph, the LinkedIn card line) cannot be changed by this skill: stop with `needs_manual` and say which text. `url_path` in the report is `/`.
 
 ## profile / contact (UPDATE only)
 

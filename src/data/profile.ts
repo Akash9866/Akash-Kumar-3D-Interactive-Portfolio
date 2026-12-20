@@ -11,11 +11,13 @@ export const profileData: ProfileData = {
   batch: '2026–2028',
   previousQualification: 'B.Sc. (Hons.) Agriculture',
   undergraduateInstitution: 'Quantum University, School of Agricultural Studies',
-  headline: 'Digital & Performance Marketing · Business Design & Strategy',
+  headline: 'Digital & Performance Marketing · Business Design · AI Automation',
   heroStatement:
     'Postgraduate management student at WeSchool, Mumbai, combining the analytical discipline of agricultural sciences & experimental research with human-centred business design, performance marketing, and corporate strategy.',
   homepageIntro:
-    'I bridge the empirical discipline of scientific research with customer-centric business design and performance marketing. At WeSchool, Mumbai, my work spans digital campaign execution, business model innovation, and financial strategy—underpinned by hands-on exposure to Meta advertising, Bloomberg Terminal equity research, and live product prototyping.',
+    'I bridge the empirical discipline of scientific research with customer-centric business design and performance marketing. At WeSchool, Mumbai, my work spans digital campaign execution, business model innovation, and financial strategy—underpinned by hands-on exposure to Meta advertising, Bloomberg Terminal equity research, and live product prototyping. I also build AI agents with Claude and n8n, including the one that keeps this website up to date.',
+  projectsIntro:
+    'Case studies and builds spanning AI agents made with Claude and n8n, corporate financial evaluation on Bloomberg Terminal, civic technology, behavioural fintech with live interactive prototypes, operations benchmarking, and venture entrepreneurship.',
   focusAreas: [
     'Digital Marketing',
     'Performance Marketing',
@@ -23,6 +25,7 @@ export const profileData: ProfileData = {
     'Business Consulting',
     'Marketing Analytics',
     'Business Design & Innovation',
+    'AI Agents & Automation',
     'Entrepreneurship',
   ],
   bio: [
@@ -65,9 +68,9 @@ export const profileData: ProfileData = {
       detail: 'Nestlé Corporate Valuation · Empirical Statistics',
     },
     {
-      metric: 'Strategic Focus',
-      label: 'Core Disciplines',
-      detail: 'Digital Marketing, Business Strategy & Consulting',
+      metric: 'AI Agents',
+      label: 'Claude Code & n8n',
+      detail: 'Competitor, pricing & website agents · 9/9 faults blocked',
     },
   ],
   socialLinks: {
@@ -132,6 +135,17 @@ export const profileData: ProfileData = {
         'Stakeholder Field Research',
       ],
     },
+    {
+      title: 'AI Agents & Automation',
+      description:
+        'I build AI agents with Claude Code and n8n that handle competitor research, pricing analysis, and updates to this website, with automated checks and my approval before anything is published.',
+      skills: [
+        'Claude Code & Custom Agent Skills',
+        'n8n Workflow Automation',
+        'Google Apps Script',
+        'Automated Checks & Human Approval',
+      ],
+    },
   ],
   skillsExposure: [
     {
@@ -172,6 +186,16 @@ export const profileData: ProfileData = {
       ],
     },
     {
+      category: 'AI & Automation',
+      items: [
+        'Claude Code',
+        'Custom Claude Agent Skills',
+        'n8n Workflow Automation',
+        'Google Apps Script',
+        'Cloudflare Pages Deployment',
+      ],
+    },
+    {
       category: 'Leadership & Communication',
       items: [
         'Student Club Leadership',
@@ -184,6 +208,22 @@ export const profileData: ProfileData = {
   ],
   toolsStack: [
     {
+      name: 'Claude Code & Agent Skills',
+      category: 'AI Agents & Automation',
+      description:
+        'I use Claude Code with a custom Agent Skill to run the agent that maintains this website, and as the reasoning engine in my competitor intelligence and smart pricing workflows.',
+      badge: 'Project Builds',
+      accentColor: '#D97757',
+    },
+    {
+      name: 'n8n Workflow Automation',
+      category: 'Workflow Orchestration',
+      description:
+        'I built n8n workflows that orchestrate Claude: a 30-node competitor intelligence agent and a 27-node competitive pricing engine, both running locally.',
+      badge: 'Project Builds',
+      accentColor: '#EA4B71',
+    },
+    {
       name: 'Power BI',
       category: 'Market Analytics & Business Intelligence',
       description:
@@ -195,7 +235,7 @@ export const profileData: ProfileData = {
       name: 'Bloomberg Terminal',
       category: 'Financial Research & Analysis',
       description:
-        'I used the Bloomberg Terminal in my academic group project at WeSchool to access company financial data and evaluate Nestlé India Limited’s financial performance and business position.',
+        'I used the Bloomberg Terminal in an academic project at WeSchool to access company financial data and evaluate Nestlé India Limited’s financial performance and business position.',
       badge: 'Academic Exposure',
       accentColor: '#2563EB',
     },

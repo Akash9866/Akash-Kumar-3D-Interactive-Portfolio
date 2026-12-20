@@ -19,9 +19,9 @@ Appended to the end of `projectsData`:
     slug: 'ola-electric-meta-ad-creative-analysis',
     title: 'Ola Electric — Meta Ad Creative Analysis',
     tagline:
-      'Individual marketing project where I analysed 40 Ola Electric Meta ad creatives by hook type and built a Looker Studio dashboard.',
+      'Marketing project where I analysed 40 Ola Electric Meta ad creatives by hook type and built a Looker Studio dashboard.',
     category: 'Performance Marketing | Creative Analytics | Digital Marketing',
-    projectType: 'Individual project',
+    projectType: 'Academic marketing project',
     companyOrContext: 'Ola Electric (WeSchool Marketing Course Project)',
     keyTool: 'Looker Studio',
     tags: [
@@ -29,7 +29,6 @@ Appended to the end of `projectsData`:
       'Creative Analytics',
       'Meta Ads',
       'Looker Studio',
-      'Individual Project',
     ],
     summary:
       'In this academic marketing project at WeSchool, I analysed 40 Meta ad creatives from Ola Electric to understand which creative approaches drew stronger engagement. I grouped the ads by hook type, compared their click-through performance, and built a Looker Studio dashboard to present the patterns. The analysis found that product-demonstration hooks achieved a higher click-through rate than other hook types, and I used these findings to frame recommendations for the next campaign.',
@@ -44,7 +43,11 @@ Appended to the end of `projectsData`:
       { label: 'Top Hook', value: 'Product Demo' },
       { label: 'Output', value: 'Looker Dashboard' },
     ],
-    featured: false,
+    featured: true,
+    homeTitle: 'Ola Electric Ad Creatives',
+    homeBadge: 'Looker Studio · 40 Meta Ads',
+    homeSummary:
+      'Analysis of 40 Ola Electric Meta ad creatives by hook type, presented in a Looker Studio dashboard.',
     areasToDocument: [
       'Objective: identify which Meta ad creative approaches drew stronger engagement for Ola Electric',
       'Sample of 40 Meta ad creatives grouped by hook type',
