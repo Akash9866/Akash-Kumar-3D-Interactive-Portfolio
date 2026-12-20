@@ -35,7 +35,7 @@ export const EditorialHomePage: React.FC<EditorialHomePageProps> = ({
   const joinList = (items: string[]) =>
     items.length <= 1
       ? items.join('')
-      : `${items.slice(0, -1).join(', ')} & ${items[items.length - 1]}`;
+      : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
   const plural = (n: number, one: string, many: string) =>
     `${n} ${n === 1 ? one : many}`;
 
@@ -72,12 +72,14 @@ export const EditorialHomePage: React.FC<EditorialHomePageProps> = ({
     {
       title: 'Pensieve (Research)',
       badge: plural(researchData.length, 'Paper', 'Papers'),
-      description: `${joinList(researchData.map((r) => r.title))}.`,
+      description: researchData.map((r) => r.title).join(' · '),
       path: '/research',
     },
     {
       title: 'Education',
+      // Degree-level entries only; school results stay on the Education page.
       description: educationData
+        .filter((e) => !/^Class\b/i.test(e.degree))
         .map((e) => {
           const cgpa = e.status.match(/CGPA:\s*[\d.]+\/10/)?.[0];
           return `${e.degree} (${e.duration}${cgpa ? ` · ${cgpa}` : ''})`;
