@@ -17,6 +17,7 @@
  * Usage:
  *   node automation/run-portfolio.mjs --text "Action: ADD ..." [--id <request-id>] [--dry-run | --no-deploy]
  *   node automation/run-portfolio.mjs --request <file>        [--id <request-id>] [...]
+ *   node automation/run-portfolio.mjs --finalize <request-id> --report <file> [--notes <file>] [--no-deploy]
  *   node automation/run-portfolio.mjs --approve <request-id>
  *   node automation/run-portfolio.mjs --reject  <request-id>
  *   node automation/run-portfolio.mjs --status
@@ -75,15 +76,16 @@ const arg = (name) => {
 };
 const APPROVE = arg('--approve');
 const REJECT = arg('--reject');
+const FINALIZE = arg('--finalize');
 const STATUS = argv.includes('--status');
 const DRY = argv.includes('--dry-run');
 const NO_DEPLOY = argv.includes('--no-deploy');
-const MODE = APPROVE ? 'approve' : REJECT ? 'reject' : STATUS ? 'status' : DRY ? 'dry-run' : NO_DEPLOY ? 'no-deploy' : 'preview';
+const MODE = FINALIZE ? 'finalize' : APPROVE ? 'approve' : REJECT ? 'reject' : STATUS ? 'status' : DRY ? 'dry-run' : NO_DEPLOY ? 'no-deploy' : 'preview';
 
 const startedAt = new Date();
 const stamp = startedAt.toISOString().replace(/[:.]/g, '-');
 const clean = (s) => String(s).replace(/[^A-Za-z0-9_.-]/g, '_');
-const reqId = clean(APPROVE || REJECT || arg('--id') || `manual-${stamp}`);
+const reqId = clean(FINALIZE || APPROVE || REJECT || arg('--id') || `manual-${stamp}`);
 
 for (const d of ['inbox', 'runs', 'logs']) mkdirSync(join(PM_HOME, d), { recursive: true });
 const logFile = join(PM_HOME, 'logs', `${stamp}-${MODE}-${reqId}.log`);
@@ -177,7 +179,7 @@ process.on('SIGINT', () => fail('Interrupted'));
 process.on('SIGTERM', () => fail('Terminated'));
 
 // ---- shared steps --------------------------------------------------------------
-function preflight({ needClaude }) {
+function preflight({ needClaude, allowDirty = false }) {
   if (needClaude) {
     if (sh('claude', ['--version']).status !== 0) fail('Claude Code CLI not found on PATH');
     const auth = sh('claude', ['auth', 'status']);
@@ -185,8 +187,8 @@ function preflight({ needClaude }) {
   }
   const branch = git('branch', '--show-current').stdout.trim();
   if (!DRY && branch !== BRANCH) fail(`Repo is on branch "${branch}", expected "${BRANCH}" (set PM_BRANCH)`);
-  if (git('status', '--porcelain').stdout.trim()) fail('Portfolio repo has uncommitted changes; refusing to run');
-  log(`Repo clean on ${branch} @ ${git('rev-parse', '--short', 'HEAD').stdout.trim()}`);
+  if (!allowDirty && git('status', '--porcelain').stdout.trim()) fail('Portfolio repo has uncommitted changes; refusing to run');
+  log(`Repo clean check (${allowDirty ? 'edits expected' : 'clean'}) on ${branch} @ ${git('rev-parse', '--short', 'HEAD').stdout.trim()}`);
 }
 
 function verify(notesFile) {
@@ -301,8 +303,117 @@ if (REJECT) {
   finish(0);
 }
 
+// Shared helper: stash or revert edits restricted to ALLOWED_FILES.
+function revertAllowed(why) {
+  if (!git('status', '--porcelain').stdout.trim()) return;
+  if (DRY) {
+    git('checkout', '--', ...ALLOWED_FILES);
+    log('Reverted dry-run changes');
+  } else {
+    git('stash', 'push', '-m', `portfolio-agent ${reqId}: ${why}`, '--', ...ALLOWED_FILES);
+    log(`Changes stashed for inspection ("git stash list"): ${why}`);
+  }
+}
+
+// Shared helper: verify → commit → preview deploy → live check → awaiting_approval.
+async function finalizeReport(report, notesFile, actorLabel) {
+  result.agent = report;
+  result.summary = report.summary || '';
+  log(`Agent status: ${report.status} — ${report.summary}`);
+
+  const changed = git('status', '--porcelain').stdout.trim();
+  if (report.status !== 'success') {
+    if (changed) revertAllowed(`agent status ${report.status}`);
+    result.status = report.status; // needs_info | duplicate | needs_manual | failed
+    finish(report.status === 'failed' ? 1 : 0);
+  }
+  if (!changed) fail('Agent reported success but changed nothing');
+
+  const v = verify(notesFile);
+  result.files_changed = git('diff', '--name-only').stdout.trim().split('\n').filter(Boolean);
+  if (!v.ok) {
+    revertAllowed('verify failed');
+    fail('Verification failed: ' + v.errors);
+  }
+  log(`Verify PASS — changed: ${result.files_changed.join(', ')}`);
+  console.log(git('diff', '--stat').stdout);
+
+  if (DRY) {
+    result.diff = git('diff').stdout;
+    revertAllowed('dry run');
+    result.status = 'success';
+    result.summary = `[dry run] ${result.summary}`;
+    finish(0);
+  }
+
+  git('add', '--', ...ALLOWED_FILES);
+  const msg = `portfolio: ${report.action} ${report.type} ${report.entry_id || ''} (${reqId})\n\n${report.summary}\n\nAutomated by portfolio-manager (${actorLabel}).`;
+  const c = git('commit', '-q', '-m', msg);
+  if (c.status !== 0) {
+    revertAllowed('commit failed');
+    fail('git commit failed: ' + c.stderr.trim());
+  }
+  result.commit = git('rev-parse', 'HEAD').stdout.trim();
+  log(`Committed ${result.commit.slice(0, 7)}`);
+  if (NO_DEPLOY) {
+    result.status = 'success';
+    finish(0);
+  }
+
+  const undoCommit = () => {
+    const r = git('revert', '--no-edit', result.commit);
+    log(r.status === 0 ? `Reverted ${result.commit.slice(0, 7)} (preview step failed)` : `Could not revert ${result.commit.slice(0, 7)}: ${r.stderr.trim()}`);
+  };
+  const d = deploy('preview');
+  if (!d.ok) {
+    undoCommit();
+    fail('Preview deploy failed, nothing live: ' + d.error);
+  }
+  result.preview_url = PREVIEW_SITE + pagePath(report);
+  result.deployment_url = d.url;
+  result.live_check = await liveCheck(PREVIEW_SITE, report);
+  log(`Preview check: ${result.live_check}`);
+  if (result.live_check.startsWith('FAIL')) {
+    undoCommit();
+    fail(`Preview check failed, nothing live: ${result.live_check}`);
+  }
+
+  state.pending[reqId] = { commit: result.commit, summary: report.summary, report, preview_url: result.preview_url, created_at: new Date().toISOString() };
+  saveState(state);
+  result.status = 'awaiting_approval';
+  result.summary = `Ready for review at ${result.preview_url} — ${report.summary}`;
+  finish(0);
+}
+
 // ================================================================================
-// PROCESS a request
+// FINALIZE: verify, commit, and preview-deploy changes made by Antigravity
+// ================================================================================
+if (FINALIZE) {
+  const reportFile = arg('--report');
+  if (!reportFile || !existsSync(reportFile)) fail('Missing or unreadable --report <file>');
+  if (state.pending[reqId]) fail(`"${reqId}" is already awaiting approval`);
+  const notesFile = arg('--notes') || join(PM_HOME, 'inbox', `${reqId}.txt`);
+  if (!existsSync(notesFile)) fail(`Missing notes file: ${notesFile}`);
+  const requestText = readFileSync(notesFile, 'utf8');
+  if (/^Type:\s*home\b/im.test(requestText)) process.env.PM_ALLOW_HOMEPAGE_CHANGE = '1';
+  preflight({ needClaude: false, allowDirty: true });
+
+  let report;
+  try {
+    report = JSON.parse(readFileSync(reportFile, 'utf8'));
+  } catch (e) {
+    revertAllowed('invalid report JSON');
+    fail(`Invalid JSON in report file ${reportFile}: ${e.message}`);
+  }
+  if (!report || typeof report !== 'object' || !report.status) {
+    revertAllowed('missing report status');
+    fail('Report JSON must include a "status" field');
+  }
+  await finalizeReport(report, notesFile, 'Antigravity');
+}
+
+// ================================================================================
+// PROCESS a request (Claude Code CLI fallback)
 // ================================================================================
 let requestText = arg('--text');
 if (!requestText && arg('--request')) requestText = readFileSync(arg('--request'), 'utf8');
@@ -315,16 +426,7 @@ writeFileSync(notesFile, requestText);
 log(`Request ${reqId} (${MODE})`);
 preflight({ needClaude: true });
 
-const revert = (why) => {
-  if (!git('status', '--porcelain').stdout.trim()) return;
-  if (DRY) {
-    git('checkout', '--', ...ALLOWED_FILES);
-    log('Reverted dry-run changes');
-  } else {
-    git('stash', 'push', '-m', `portfolio-agent ${reqId}: ${why}`, '--', ...ALLOWED_FILES);
-    log(`Changes stashed for inspection ("git stash list"): ${why}`);
-  }
-};
+const revert = revertAllowed;
 
 // ---- run Claude Code -------------------------------------------------------------
 const prompt = `Use the portfolio-manager skill to handle the portfolio update request below.
@@ -398,73 +500,4 @@ try {
   revert('no report');
   fail('Claude finished without a valid JSON report');
 }
-result.agent = report;
-result.summary = report.summary || '';
-log(`Agent status: ${report.status} — ${report.summary}`);
-
-const changed = git('status', '--porcelain').stdout.trim();
-if (report.status !== 'success') {
-  if (changed) revert(`agent status ${report.status}`);
-  result.status = report.status; // needs_info | duplicate | needs_manual | failed
-  finish(report.status === 'failed' ? 1 : 0);
-}
-if (!changed) fail('Agent reported success but changed nothing');
-
-// ---- independent verification (never trust the agent's own claim) ------------------
-const v = verify(notesFile);
-result.files_changed = git('diff', '--name-only').stdout.trim().split('\n').filter(Boolean);
-if (!v.ok) {
-  revert('verify failed');
-  fail('Verification failed: ' + v.errors);
-}
-log(`Verify PASS — changed: ${result.files_changed.join(', ')}`);
-console.log(git('diff', '--stat').stdout);
-
-if (DRY) {
-  result.diff = git('diff').stdout;
-  revert('dry run');
-  result.status = 'success';
-  result.summary = `[dry run] ${result.summary}`;
-  finish(0);
-}
-
-// ---- commit -------------------------------------------------------------------------------
-git('add', '--', ...ALLOWED_FILES);
-const msg = `portfolio: ${report.action} ${report.type} ${report.entry_id || ''} (${reqId})\n\n${report.summary}\n\nAutomated by portfolio-manager (Claude Code).`;
-const c = git('commit', '-q', '-m', msg);
-if (c.status !== 0) {
-  revert('commit failed');
-  fail('git commit failed: ' + c.stderr.trim());
-}
-result.commit = git('rev-parse', 'HEAD').stdout.trim();
-log(`Committed ${result.commit.slice(0, 7)}`);
-if (NO_DEPLOY) {
-  result.status = 'success';
-  finish(0);
-}
-
-// ---- preview deploy + check; production waits for approval ------------------------------
-// If the preview cannot be published or checked, undo the commit so a retry starts clean.
-const undoCommit = () => {
-  const r = git('revert', '--no-edit', result.commit);
-  log(r.status === 0 ? `Reverted ${result.commit.slice(0, 7)} (preview step failed)` : `Could not revert ${result.commit.slice(0, 7)}: ${r.stderr.trim()}`);
-};
-const d = deploy('preview');
-if (!d.ok) {
-  undoCommit();
-  fail('Preview deploy failed, nothing live: ' + d.error);
-}
-result.preview_url = PREVIEW_SITE + pagePath(report);
-result.deployment_url = d.url;
-result.live_check = await liveCheck(PREVIEW_SITE, report);
-log(`Preview check: ${result.live_check}`);
-if (result.live_check.startsWith('FAIL')) {
-  undoCommit();
-  fail(`Preview check failed, nothing live: ${result.live_check}`);
-}
-
-state.pending[reqId] = { commit: result.commit, summary: report.summary, report, preview_url: result.preview_url, created_at: new Date().toISOString() };
-saveState(state);
-result.status = 'awaiting_approval';
-result.summary = `Ready for review at ${result.preview_url} — ${report.summary}`;
-finish(0);
+await finalizeReport(report, notesFile, 'Claude Code');

@@ -8,7 +8,10 @@
  *
  * Usage:
  *   node automation/sheet-sync.mjs --key-from-clipboard   save a new connection key copied from the sheet
- *   node automation/sheet-sync.mjs              one pass (what the schedule runs)
+ *   node automation/sheet-sync.mjs              one pass (Claude CLI runner)
+ *   node automation/sheet-sync.mjs --prepare    handle decisions/validation and emit the next valid job for Antigravity
+ *   node automation/sheet-sync.mjs --finalize <id> --report <file> [--notes <file>] [--no-deploy]
+ *                                               verify, commit, preview-deploy, and write status back to the sheet
  *   node automation/sheet-sync.mjs --ping       test the connection only
  *   node automation/sheet-sync.mjs --dry-run    process rows with runner --dry-run; write nothing to the sheet
  *   node automation/sheet-sync.mjs --setup <web-app-url> <connection-key>
@@ -28,8 +31,20 @@ const PM_HOME = process.env.PM_HOME || join(homedir(), '.portfolio-agent');
 const CONFIG = process.env.PM_CONFIG || join(PM_HOME, 'config.json');
 const SITE = 'https://akashkumar.pages.dev';
 const argv = process.argv.slice(2);
+const arg = (name) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
 const DRY = argv.includes('--dry-run');
+const PREPARE = argv.includes('--prepare');
+const FINALIZE_ID = arg('--finalize');
+const ACTIVE_FILE = join(PM_HOME, 'active.json');
+const ACTIVE_TTL_MS = 20 * 60_000;
+const EXTRA_PATH = `${homedir()}/.local/node/bin:${homedir()}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`;
+const CHILD_ENV = { ...process.env, PATH: `${EXTRA_PATH}:${process.env.PATH || ''}` };
 mkdirSync(join(PM_HOME, 'logs'), { recursive: true });
+mkdirSync(join(PM_HOME, 'inbox'), { recursive: true });
+mkdirSync(join(PM_HOME, 'runs'), { recursive: true });
 
 const log = (...m) => {
   const line = `[${new Date().toISOString()}] ${m.join(' ')}`;
@@ -136,11 +151,49 @@ function runPortfolio(args) {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
     timeout: 40 * 60_000,
-    env: process.env,
+    env: CHILD_ENV,
   });
   const line = (r.stdout || '').split('\n').reverse().find((l) => l.startsWith('PM_RESULT '));
   if (!line) return { status: 'failed', error: `Runner crashed: ${(r.stderr || r.stdout || '').trim().slice(-300)}` };
   return JSON.parse(line.slice('PM_RESULT '.length));
+}
+
+function readActive() {
+  try {
+    return JSON.parse(readFileSync(ACTIVE_FILE, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function clearActive(id) {
+  const act = readActive();
+  if (act && (!id || act.id === id)) rmSync(ACTIVE_FILE, { force: true });
+}
+
+async function reportResultToSheet(id, res) {
+  const a = res.agent || {};
+  const warn = a.warnings?.length ? ` Note: ${a.warnings.join(' ')}` : '';
+  switch (res.status) {
+    case 'awaiting_approval':
+      await setRow(id, { status: 'Check preview', preview: res.preview_url, message: shortMsg(`${a.summary || ''}${warn} Open the preview, then choose Go live?.`) });
+      break;
+    case 'needs_info':
+      await setRow(id, {
+        status: 'Needs info',
+        preview: '',
+        message: shortMsg(`Missing: ${(a.missing_info || []).join('; ') || a.summary}. Add it to Details, then untick and tick Send to agent.`),
+      });
+      break;
+    case 'duplicate':
+      await setRow(id, { status: 'Already exists', preview: '', message: shortMsg(`${a.summary} Use What to do = Change to edit it.`) });
+      break;
+    case 'needs_manual':
+      await setRow(id, { status: 'Needs info', preview: '', message: shortMsg(`Needs a manual change: ${a.summary}`) });
+      break;
+    default:
+      await setRow(id, { status: 'Failed', preview: '', message: shortMsg(`Nothing went live. ${res.error || a.summary || 'Unknown error'}`) });
+  }
 }
 
 function runnerState() {
@@ -173,6 +226,29 @@ async function privateLinkProblem(links) {
 
 const shortMsg = (s, n = 450) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
+// ---- finalize mode (Antigravity completed edits + report JSON) ---------------
+if (FINALIZE_ID) {
+  const reportFile = arg('--report');
+  if (!reportFile || !existsSync(reportFile)) {
+    log(`Missing --report <file> for --finalize ${FINALIZE_ID}`);
+    process.exit(1);
+  }
+  const notesFile = arg('--notes');
+  const noDeploy = argv.includes('--no-deploy');
+  const passArgs = ['--finalize', FINALIZE_ID, '--report', reportFile];
+  if (notesFile) passArgs.push('--notes', notesFile);
+  if (DRY) passArgs.push('--dry-run');
+  if (noDeploy) passArgs.push('--no-deploy');
+  log(`finalize ${FINALIZE_ID} (${reportFile})`);
+  const res = runPortfolio(passArgs);
+  clearActive(FINALIZE_ID);
+  if (!DRY && !noDeploy) await reportResultToSheet(FINALIZE_ID, res);
+  else if (DRY) log(`[dry-run] finalize ${FINALIZE_ID} → ${res.status}: ${shortMsg(res.summary || res.error)}`);
+  log(`${FINALIZE_ID} → ${res.status}`);
+  console.log('PM_FINALIZE ' + JSON.stringify({ id: FINALIZE_ID, status: res.status, preview_url: res.preview_url || null, summary: res.summary || '', error: res.error || null }));
+  process.exit(res.status === 'failed' ? 1 : 0);
+}
+
 // ---- main ----------------------------------------------------------------------------
 let jobs;
 try {
@@ -183,6 +259,7 @@ try {
 }
 if (!jobs.length) {
   log('Nothing to do.');
+  if (PREPARE) console.log('PM_PREPARE ' + JSON.stringify({ job: null, remaining: 0 }));
   process.exit(0);
 }
 log(`Found ${jobs.length} job(s): ${jobs.map((j) => `${j.type}:${j.id}`).join(', ')}`);
@@ -224,14 +301,29 @@ for (const job of jobs.filter((j) => j.type !== 'process')) {
 }
 
 // 2) new rows
-for (const job of jobs.filter((j) => j.type === 'process')) {
-  log(`process ${job.id} (${job.action} ${job.section}: ${job.name})`);
+const processJobs = jobs.filter((j) => j.type === 'process');
+let preparedJob = null;
+let validRemaining = 0;
+
+for (let i = 0; i < processJobs.length; i++) {
+  const job = processJobs[i];
+  log(`${PREPARE ? 'prepare' : 'process'} ${job.id} (${job.action} ${job.section}: ${job.name})`);
 
   // A previous run may have finished after the preview but before writing back.
   const st = runnerState();
   if (job.retry && st.pending?.[job.id]) {
     await setRow(job.id, { status: 'Check preview', preview: st.pending[job.id].preview_url, message: shortMsg(st.pending[job.id].summary) });
+    clearActive(job.id);
     continue;
+  }
+
+  // Avoid spawning a second Antigravity run while the same job is actively executing.
+  if (PREPARE) {
+    const act = readActive();
+    if (act && act.id === job.id && Date.now() - Date.parse(act.startedAt) < ACTIVE_TTL_MS) {
+      log(`${job.id} is already active since ${act.startedAt}; skipping.`);
+      continue;
+    }
   }
 
   const action = ACTION[job.action.toLowerCase()];
@@ -257,7 +349,6 @@ for (const job of jobs.filter((j) => j.type === 'process')) {
     continue;
   }
 
-  await setRow(job.id, { status: 'Working…', preview: '', message: 'The agent is making the change.' });
   const text = [
     `Action: ${action}`,
     `Type: ${section}`,
@@ -265,34 +356,45 @@ for (const job of jobs.filter((j) => j.type === 'process')) {
     `Notes: ${job.details || '(none)'}`,
     `Links: ${job.links || '(none)'}`,
   ].join('\n');
+
+  if (PREPARE) {
+    if (preparedJob) {
+      validRemaining++;
+      continue;
+    }
+    const notesFile = join(PM_HOME, 'inbox', `${job.id}.txt`);
+    const reportFile = join(PM_HOME, 'runs', `${job.id}-report.json`);
+    if (!DRY) {
+      await setRow(job.id, { status: 'Working…', preview: '', message: 'The Antigravity agent is making the change.' });
+      writeFileSync(notesFile, text);
+      writeFileSync(ACTIVE_FILE, JSON.stringify({ id: job.id, startedAt: new Date().toISOString() }, null, 2));
+    }
+    preparedJob = {
+      id: job.id,
+      action,
+      section,
+      name: job.name,
+      notesFile,
+      reportFile,
+      text,
+    };
+    continue;
+  }
+
+  await setRow(job.id, { status: 'Working…', preview: '', message: 'The agent is making the change.' });
   const res = runPortfolio(['--id', job.id, '--text', text, ...(DRY ? ['--dry-run'] : [])]);
-  const a = res.agent || {};
-  const warn = a.warnings?.length ? ` Note: ${a.warnings.join(' ')}` : '';
 
   if (DRY) {
     log(`[dry-run] ${job.id} → ${res.status}: ${shortMsg(res.summary || res.error)}`);
     continue;
   }
-  switch (res.status) {
-    case 'awaiting_approval':
-      await setRow(job.id, { status: 'Check preview', preview: res.preview_url, message: shortMsg(`${a.summary || ''}${warn} Open the preview, then choose Go live?.`) });
-      break;
-    case 'needs_info':
-      await setRow(job.id, {
-        status: 'Needs info',
-        preview: '',
-        message: shortMsg(`Missing: ${(a.missing_info || []).join('; ') || a.summary}. Add it to Details, then untick and tick Send to agent.`),
-      });
-      break;
-    case 'duplicate':
-      await setRow(job.id, { status: 'Already exists', preview: '', message: shortMsg(`${a.summary} Use What to do = Change to edit it.`) });
-      break;
-    case 'needs_manual':
-      await setRow(job.id, { status: 'Needs info', preview: '', message: shortMsg(`Needs a manual change: ${a.summary}`) });
-      break;
-    default:
-      await setRow(job.id, { status: 'Failed', preview: '', message: shortMsg(`Nothing went live. ${res.error || a.summary || 'Unknown error'}`) });
-  }
+  await reportResultToSheet(job.id, res);
   log(`${job.id} → ${res.status}`);
+}
+
+if (PREPARE) {
+  console.log('PM_PREPARE ' + JSON.stringify({ job: preparedJob, remaining: validRemaining }));
+  log(preparedJob ? `Prepared ${preparedJob.id} for Antigravity (${validRemaining} more waiting).` : 'No edit jobs ready for Antigravity.');
+  process.exit(0);
 }
 log('Sync done.');
