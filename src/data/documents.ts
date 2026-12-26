@@ -9,7 +9,7 @@
  * so the share URL stays identical while visitors always receive your latest PDF.
  */
 
-export const DOCUMENT_CACHE_VERSION = '2026-11-28';
+export const DOCUMENT_CACHE_VERSION = '2026-12-27';
 
 export interface DocumentEntry {
   url: string | null;
