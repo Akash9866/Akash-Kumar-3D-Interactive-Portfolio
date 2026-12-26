@@ -205,7 +205,7 @@ function runnerState() {
 }
 
 const ACTION = { add: 'ADD', change: 'UPDATE', update: 'UPDATE', remove: 'REMOVE' };
-const SECTIONS = ['home', 'project', 'internship', 'research', 'certification', 'achievement', 'leadership', 'education'];
+const SECTIONS = ['home', 'project', 'internship', 'research', 'certification', 'achievement', 'leadership', 'education', 'profile', 'contact'];
 
 /** A Google Drive/Docs link must open without signing in, or the site would show a dead button. */
 async function privateLinkProblem(links) {
@@ -335,6 +335,8 @@ for (let i = 0; i < processJobs.length; i++) {
   if (action === 'ADD' && !job.details) missing.push('Details');
   if (section === 'home' && action !== 'UPDATE') missing.push('What to do = Change (the home page can only be changed)');
   if (section === 'home' && !job.details) missing.push('Details (what to change on the home page)');
+  if ((section === 'profile' || section === 'contact') && action !== 'UPDATE') missing.push(`What to do = Change (${section} can only be changed)`);
+  if ((section === 'profile' || section === 'contact') && !job.details && !job.links) missing.push(`Details (what to change on ${section})`);
   if (missing.length) {
     await setRow(job.id, { status: 'Needs info', preview: '', message: `Please fill in: ${missing.join(', ')}. Then untick and tick Send to agent.` });
     continue;

@@ -57,6 +57,8 @@ const VERIFY = '.claude/skills/portfolio-manager/scripts/verify.sh';
 // removals, whose page no longer exists) use their section's listing page.
 const SECTION_PATH = {
   home: '/',
+  profile: '/about',
+  contact: '/contact',
   project: '/projects',
   research: '/research',
   internship: '/internships',
