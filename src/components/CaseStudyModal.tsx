@@ -144,6 +144,18 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </button>
             )}
 
+            {project.externalUrl && (
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>{project.externalUrlLabel || 'Open Live Site'}</span>
+              </a>
+            )}
+
             {project.prototypeUrl && (
               <a
                 href={project.prototypeUrl}

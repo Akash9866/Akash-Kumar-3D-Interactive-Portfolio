@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ProjectItem } from '../types';
-import { ArrowUpRight, BarChart3, TrendingUp, Layers, Compass, FileText } from 'lucide-react';
+import { ArrowUpRight, BarChart3, TrendingUp, Layers, Compass, FileText, ExternalLink } from 'lucide-react';
 
 interface ProjectCoverBannerProps {
   project: ProjectItem;
@@ -440,6 +440,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                     <FileText className="w-3 h-3" />
                     <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
                   </button>
+                )}
+                {project.externalUrl && (
+                  <a
+                    href={project.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center justify-center gap-1 whitespace-nowrap font-medium transition-colors border border-blue-700 bg-blue-700 hover:bg-blue-800 rounded-md px-3 sm:px-2.5 text-xs text-white h-9 sm:h-7"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>{project.externalUrlLabel || 'Open Live Site'}</span>
+                  </a>
                 )}
               </div>
 

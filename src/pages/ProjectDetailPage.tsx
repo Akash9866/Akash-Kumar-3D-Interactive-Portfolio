@@ -90,17 +90,30 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           )}
         </div>
 
-        {/* Prominent Full Detailed Study CTA when available */}
-        {project.hasFullStudy && (
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => setFullStudyOpen(true)}
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
-            >
-              <FileText className="w-4 h-4" />
-              <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
-            </button>
+        {/* Prominent Full Detailed Study / External Link CTA when available */}
+        {(project.hasFullStudy || project.externalUrl) && (
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-2">
+            {project.hasFullStudy && (
+              <button
+                type="button"
+                onClick={() => setFullStudyOpen(true)}
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
+              >
+                <FileText className="w-4 h-4" />
+                <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
+              </button>
+            )}
+            {project.externalUrl && (
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>{project.externalUrlLabel || 'Open Live Site'}</span>
+              </a>
+            )}
           </div>
         )}
 
@@ -219,6 +232,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               <FileText className="w-4 h-4" />
               <span>{project.fullStudyLabel || 'Full Detailed Study'}</span>
             </button>
+          )}
+
+          {project.externalUrl && (
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap rounded-md text-sm font-semibold transition-colors border border-blue-700 shadow-xs min-h-[44px] sm:min-h-[42px] px-4 py-2 text-white bg-blue-700 hover:bg-blue-800"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>{project.externalUrlLabel || 'Open Live Site'}</span>
+            </a>
           )}
 
           {project.prototypeUrl && (

@@ -326,6 +326,8 @@ export const projectsData: ProjectItem[] = [
     visualTheme: 'slate',
     documentPath: null,
     hasFullDocument: false,
+    externalUrl: 'https://akash-agents.pages.dev',
+    externalUrlLabel: 'Try on akash.agents',
     keyOutcomes: [
       { label: 'Run Time', value: '4–9 Minutes' },
       { label: 'Checks Passed', value: '19 of 19' },
@@ -367,6 +369,8 @@ export const projectsData: ProjectItem[] = [
     visualTheme: 'indigo',
     documentPath: null,
     hasFullDocument: false,
+    externalUrl: 'https://akash-agents.pages.dev',
+    externalUrlLabel: 'Try on akash.agents',
     keyOutcomes: [
       { label: 'Workflow Size', value: '27 Nodes' },
       { label: 'Stages', value: '6 Stages' },

@@ -137,6 +137,8 @@ export interface ProjectItem {
   prototypeType?: 'web_app' | 'figma' | 'demo' | null;
   prototypeTitle?: string | null;
   prototypeDefaultView?: 'desktop' | 'mobile';
+  externalUrl?: string | null;
+  externalUrlLabel?: string | null;
   verificationStatus: VerificationStatus;
   displayStatus: DisplayStatus;
 }
