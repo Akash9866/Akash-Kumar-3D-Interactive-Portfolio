@@ -103,7 +103,7 @@ export const ProjectCoverBanner: React.FC<ProjectCoverBannerProps> = ({
     >
       {/* Subtle architectural grid overlay (Deep Plane) */}
       <div
-        className="absolute -inset-4 opacity-15 pointer-events-none will-change-transform"
+        className={`absolute -inset-4 opacity-15 pointer-events-none ${parallaxOffset?.active ? 'will-change-transform' : ''}`}
         style={{
           backgroundImage: `linear-gradient(to right, ${palette.line} 1px, transparent 1px), linear-gradient(to bottom, ${palette.line} 1px, transparent 1px)`,
           backgroundSize: size === 'hero' ? '32px 32px' : '22px 22px',
@@ -114,7 +114,7 @@ export const ProjectCoverBanner: React.FC<ProjectCoverBannerProps> = ({
 
       {/* Specialized Responsive Vector SVG Illustration (Resolution-independent across all screens) */}
       <div
-        className="absolute right-2 bottom-2 w-36 h-24 sm:w-44 sm:h-28 opacity-30 pointer-events-none will-change-transform"
+        className={`absolute right-2 bottom-2 w-36 h-24 sm:w-44 sm:h-28 opacity-30 pointer-events-none ${parallaxOffset?.active ? 'will-change-transform' : ''}`}
         style={{
           transform: `translate3d(${(px * -13).toFixed(2)}px, ${(py * -10).toFixed(2)}px, 12px)`,
           transition: layerTransition,
@@ -181,7 +181,7 @@ export const ProjectCoverBanner: React.FC<ProjectCoverBannerProps> = ({
 
       {/* Top Row (Foreground Plane) */}
       <div
-        className="relative z-10 flex items-center justify-between gap-2 will-change-transform"
+        className={`relative z-10 flex items-center justify-between gap-2 ${parallaxOffset?.active ? 'will-change-transform' : ''}`}
         style={{
           transform: `translate3d(${(px * 4).toFixed(2)}px, ${(py * 4).toFixed(2)}px, 18px)`,
           transition: layerTransition,
@@ -202,7 +202,7 @@ export const ProjectCoverBanner: React.FC<ProjectCoverBannerProps> = ({
 
       {/* Bottom Title Preview & Key Metrics inside Banner (Foreground Plane) */}
       <div
-        className="relative z-10 space-y-1.5 max-w-[95%] will-change-transform"
+        className={`relative z-10 space-y-1.5 max-w-[95%] ${parallaxOffset?.active ? 'will-change-transform' : ''}`}
         style={{
           transform: `translate3d(${(px * 6).toFixed(2)}px, ${(py * 5).toFixed(2)}px, 24px)`,
           transition: layerTransition,
@@ -223,7 +223,7 @@ export const ProjectCoverBanner: React.FC<ProjectCoverBannerProps> = ({
             {project.keyOutcomes.slice(0, 3).map((item, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1 rounded bg-white/10 border border-white/15 px-1.5 py-0.5 text-[10px] text-white/90 backdrop-blur-[2px]"
+                className="inline-flex items-center gap-1 rounded bg-white/15 border border-white/15 px-1.5 py-0.5 text-[10px] text-white/95"
               >
                 <span className="text-white/60">{item.label}:</span>
                 <span className="font-semibold text-white">{item.value}</span>

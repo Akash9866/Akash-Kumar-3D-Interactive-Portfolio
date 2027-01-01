@@ -71,8 +71,16 @@ export function useRouter() {
   return { currentPath, navigate };
 }
 
+type RoutePrefetcher = (path: string) => void;
+let routePrefetcher: RoutePrefetcher | null = null;
+
+export const registerRoutePrefetcher = (fn: RoutePrefetcher) => {
+  routePrefetcher = fn;
+};
+
 /**
- * All primary routes are bundled directly in the core application runtime (34 kB gzipped),
- * giving 0ms instantaneous subpage transitions without network round-trips or loading skeletons.
+ * Prefetches the lazy chunk for a target route on hover/touch so navigation stays instant.
  */
-export const prefetchRoute = (_path: string) => {};
+export const prefetchRoute = (path: string) => {
+  routePrefetcher?.(path);
+};

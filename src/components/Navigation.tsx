@@ -39,22 +39,32 @@ const ROLES = [
   'Innovation',
 ];
 
-const RoleTypewriter: React.FC = React.memo(() => {
+const RoleTypewriter: React.FC<{ active: boolean }> = React.memo(({ active }) => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedRole, setDisplayedRole] = useState(ROLES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [isPaused, setIsPaused] = useState(() =>
     typeof document !== 'undefined' ? document.hidden : false
   );
 
   useEffect(() => {
     const onVisibility = () => setIsPaused(document.hidden);
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onResize = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
     document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
+    mq.addEventListener('change', onResize);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      mq.removeEventListener('change', onResize);
+    };
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || (!isDesktop && !active)) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
@@ -79,7 +89,7 @@ const RoleTypewriter: React.FC = React.memo(() => {
       clearTimeout(timer);
       if (innerTimer) clearTimeout(innerTimer);
     };
-  }, [displayedRole, isDeleting, roleIndex, isPaused]);
+  }, [displayedRole, isDeleting, roleIndex, isPaused, isDesktop, active]);
 
   return (
     <span className="text-[11px] text-zinc-600 h-4 flex items-center truncate">
@@ -275,7 +285,7 @@ export const Navigation: React.FC<NavigationProps> = React.memo(({
               <span className="text-black font-medium md:text-base truncate font-display">
                 {profileData.shortName}
               </span>
-              <RoleTypewriter />
+              <RoleTypewriter active={mobileOpen} />
             </div>
           )}
         </button>

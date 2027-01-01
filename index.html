@@ -137,7 +137,12 @@
     </script>
 
     <!-- Performance & Resource Hints -->
-    <link rel="preload" as="image" href="/assets/profile/avatar-sm.avif" type="image/avif" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/assets/profile/avatar-sm.avif 1x, /assets/profile/avatar-md.avif 2x"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

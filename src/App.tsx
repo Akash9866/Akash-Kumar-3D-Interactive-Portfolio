@@ -10,10 +10,12 @@ import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { AmbientParticles } from './components/AmbientParticles';
 import { EditorialHomePage } from './pages/EditorialHomePage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { registerRoutePrefetcher } from './router';
 
-// The home page ships in the main bundle; every other page is its own small chunk.
-// All of them are prefetched once the browser is idle (see App), so moving between
-// pages stays instant while the first visit downloads far less JavaScript.
+// Home and Projects ship in the main bundle so direct visits to / and /projects
+// render with zero extra round-trip or loading skeleton flash. Every other page
+// stays in its own lazy chunk and is prefetched on hover/touch or idle.
 /**
  * After a new deploy, a tab opened earlier still asks for the old page files,
  * which no longer exist. Reload once to pick up the new version instead of
@@ -43,7 +45,6 @@ function withReloadOnStaleChunk<T>(load: () => Promise<T>) {
 const pageLoaders = {
   about: () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
   internships: () => import('./pages/InternshipsPage').then((m) => ({ default: m.InternshipsPage })),
-  projects: () => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
   research: () => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchPage })),
   education: () => import('./pages/EducationPage').then((m) => ({ default: m.EducationPage })),
   leadership: () => import('./pages/LeadershipPage').then((m) => ({ default: m.LeadershipPage })),
@@ -56,7 +57,6 @@ const pageLoaders = {
 
 const AboutPage = lazy(withReloadOnStaleChunk(pageLoaders.about));
 const InternshipsPage = lazy(withReloadOnStaleChunk(pageLoaders.internships));
-const ProjectsPage = lazy(withReloadOnStaleChunk(pageLoaders.projects));
 const ResearchPage = lazy(withReloadOnStaleChunk(pageLoaders.research));
 const EducationPage = lazy(withReloadOnStaleChunk(pageLoaders.education));
 const LeadershipPage = lazy(withReloadOnStaleChunk(pageLoaders.leadership));
@@ -66,12 +66,42 @@ const ContactPage = lazy(withReloadOnStaleChunk(pageLoaders.contact));
 const ProjectDetailPage = lazy(withReloadOnStaleChunk(pageLoaders.projectDetail));
 const DocumentsPage = lazy(withReloadOnStaleChunk(pageLoaders.documents));
 
-/** Warm every page chunk in the background once the first view has rendered. */
+const prefetchedLoaders = new Set<keyof typeof pageLoaders>();
+function prefetchSingleRoute(path: string) {
+  const clean = path.replace(/\/+$/, '') || '/';
+  let key: keyof typeof pageLoaders | null = null;
+  if (clean === '/about') key = 'about';
+  else if (clean === '/internships') key = 'internships';
+  else if (clean === '/research' || clean.startsWith('/research/')) key = 'research';
+  else if (clean === '/education' || clean === '/experience') key = 'education';
+  else if (clean === '/leadership') key = 'leadership';
+  else if (clean === '/certifications') key = 'certifications';
+  else if (clean === '/tools') key = 'tools';
+  else if (clean === '/contact') key = 'contact';
+  else if (clean === '/startups' || clean.startsWith('/projects/')) key = 'projectDetail';
+  else if (clean === '/documents') key = 'documents';
+  if (!key || prefetchedLoaders.has(key)) return;
+  prefetchedLoaders.add(key);
+  pageLoaders[key]().catch(() => prefetchedLoaders.delete(key!));
+}
+registerRoutePrefetcher(prefetchSingleRoute);
+
+/** Warm remaining page chunks on idle, skipping Save-Data and 2G connections. */
 function prefetchPagesWhenIdle() {
+  const conn = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
+  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
+    return;
+  }
   const run = () => {
     // Documents pulls in Firebase; it is only fetched when that page is opened.
-    const { documents: _skip, ...rest } = pageLoaders;
-    Object.values(rest).forEach((load) => load().catch(() => undefined));
+    (Object.keys(pageLoaders) as (keyof typeof pageLoaders)[])
+      .filter((k) => k !== 'documents' && !prefetchedLoaders.has(k))
+      .forEach((k) => {
+        prefetchedLoaders.add(k);
+        pageLoaders[k]().catch(() => prefetchedLoaders.delete(k));
+      });
   };
   const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
   if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
@@ -128,8 +158,12 @@ export default function App() {
   }, [currentPath]);
 
   useEffect(() => {
-    if (document.readyState === 'complete') prefetchPagesWhenIdle();
-    else window.addEventListener('load', prefetchPagesWhenIdle, { once: true });
+    if (document.readyState === 'complete') {
+      prefetchPagesWhenIdle();
+      return;
+    }
+    window.addEventListener('load', prefetchPagesWhenIdle, { once: true });
+    return () => window.removeEventListener('load', prefetchPagesWhenIdle);
   }, []);
 
   const projectSlug = currentPath.startsWith('/projects/')
@@ -159,15 +193,15 @@ export default function App() {
           <AmbientParticles />
 
           <main className="grow px-4 pt-5 pb-8 sm:p-6 lg:px-12 md:py-24 w-full max-w-4xl mx-auto relative z-10">
-            {/* Home renders immediately; other pages arrive as prefetched chunks */}
+            {/* Home and Projects render immediately; other pages arrive as prefetched chunks */}
             {currentPath === '/' && (
               <EditorialHomePage onNavigate={navigate} />
             )}
-            <PageLoadBoundary resetKey={currentPath}>
-            <Suspense fallback={<RouteLoadingSkeleton />}>
             {currentPath === '/projects' && (
               <ProjectsPage onNavigate={navigate} />
             )}
+            <PageLoadBoundary resetKey={currentPath}>
+            <Suspense fallback={<RouteLoadingSkeleton />}>
             {currentPath === '/internships' && (
               <InternshipsPage onNavigate={navigate} />
             )}
